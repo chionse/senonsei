@@ -6999,7 +6999,6 @@
     "出会"
   ],
   "frontier": [
-    "https://web.archive.org/web/20171005211259/http://sayaka.sweet.coocan.jp/",
     "https://note.com/tag/A20%20Pro",
     "https://note.com/tag/iPhone%20Duo",
     "https://note.com/tag/PISA2025",
@@ -12842,7 +12841,9 @@
     "https://lovegreen.net/library/type/australia-plants/",
     "https://www.festaria.jp/",
     "https://www.festaria.jp/brand/aiiifestaria/lp/",
-    "https://www.festaria.jp/company/recruit/compliance.html"
+    "https://www.festaria.jp/company/recruit/compliance.html",
+    "https://web.archive.org/web/20171005211259/http://sayaka.sweet.coocan.jp/",
+    "https://web.archive.org/web/20171005211259*/http://sayaka.sweet.coocan.jp/"
   ],
   "notes": [
     "51日目: Literary Hub » Eating California’s Most Controversial Ice Cream、Home - Words Without Borders、小林製薬公式note、山形芋煮マップ、The Jewish Case Against AI | The Nation",
@@ -12874,17 +12875,19 @@
     "77日目: Bonnes Nouvelles : Nouvelles littéraires et concours de nouvelles、30日後に閉まるとしまえん|【7日目】放送後記【あと24日】\t|AuDee（オーディー）(むかしのすがた)、FAQ about Ethanol(むかしのすがた)、長塚節 長塚節歌集　上、https://web.archive.org/web/19981212031407/http://www.nifty.com/",
     "78日目: 新福寺 (文京区) - Wikipedia、国立国語研究所、Burbn's Funding Goes Down Smooth. Baseline, Andreessen Back Stealthy Location Startup. | TechCrunch、Welcome to The Academy of Science Fiction Fantasy & Horror Films(むかしのすがた)、国語研数理セミナー #4：学習ダイナミクスへの物理学的アプローチ / NINJAL Mathematical Sciences Seminar #4: Physics-Inspired Approaches to Learning Dynamics - Yokoi Lab @ NINJAL",
     "79日目: Bobbie Overshirt\n – Apparis、STORY [ストーリィ] オフィシャルサイト – 「新しい40代」のためのファッション＆ライフスタイル誌",
-    "80日目: LOVEGREEN(ラブグリーン) | 園芸、ガーデニングの情報サイト、festaria（フェスタリア）"
+    "80日目: LOVEGREEN(ラブグリーン) | 園芸、ガーデニングの情報サイト、festaria（フェスタリア）、あおきさやか公式サイト あおきさやかweb"
   ],
   "today_walk": {
     "date": "2026-11-30",
     "seen": [
       "LOVEGREEN(ラブグリーン) | 園芸、ガーデニングの情報サイト",
-      "festaria（フェスタリア）"
+      "festaria（フェスタリア）",
+      "あおきさやか公式サイト あおきさやかweb"
     ],
     "brought": [
       584,
-      86
+      86,
+      0
     ]
   },
   "inner_voice": [
@@ -13434,14 +13437,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "雑誌 - 無料・試し読みも！honto電子書籍ストア",
-    "www.tv-tokyo.co.jp",
-    "www.city.ozu.ehime.jp",
-    "tarifas.servel.cl",
-    "note.mu",
-    "econosec.jp"
+    "isni.org",
+    "capec.mitre.org",
+    "www.hokkokubank.co.jp",
+    "lameziaairport.it",
+    "echarts.apache.org",
+    "広瀬 正志 – 株式会社 ぷろだくしょんバオバブ"
   ],
-  "how_many_places_left": 4496,
+  "how_many_places_left": 4495,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -13952,7 +13955,30 @@
       "ください",
       "はこちら",
       "する",
-      "キャリア"
+      "キャリア",
+      "2017",
+      "14",
+      "2016",
+      "2018",
+      "this",
+      "The",
+      "://",
+      "org",
+      "59",
+      "ページ",
+      "プロフィール",
+      "仕事",
+      "などを",
+      "the",
+      "in",
+      "for",
+      "to",
+      "be",
+      "by",
+      "of",
+      "78",
+      "page",
+      "is"
     ]
   },
   "wants_to_say": [
@@ -15752,8 +15778,7 @@
     "en.wikibooks.org": "https://en.wikibooks.org/wiki/Wikibooks:General_disclaimer",
     "fr.wikipedia.org": "https://fr.wikipedia.org/w/index.php?title=Discussion_utilisateur:Cantons-de-l%27Est&oldid=235673647",
     "phabricator.wikimedia.org": "https://phabricator.wikimedia.org/tag/charts",
-    "ja.wikibooks.org": "https://ja.wikibooks.org/wiki/Wikibooks:%E3%82%A6%E3%82%A3%E3%82%AD%E3%83%96%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
-    "sayaka.sweet.coocan.jp": "https://web.archive.org/web/20171005211259/http://sayaka.sweet.coocan.jp/"
+    "ja.wikibooks.org": "https://ja.wikibooks.org/wiki/Wikibooks:%E3%82%A6%E3%82%A3%E3%82%AD%E3%83%96%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"
   },
   "remembered_on": "2026-11-30",
   "homesickness": {
@@ -15862,37 +15887,14 @@
       "day": "2026-11-30"
     }
   ],
-  "understood_usually": 0.435482,
+  "understood_usually": 0.438903,
   "its_ways": {
     "pages_per_site": 9.2,
-    "pull_of_japanese": 1.75,
+    "pull_of_japanese": 1.76,
     "feeling_keen": 0.35,
-    "wish_to_return": 1.7
+    "wish_to_return": 1.8
   },
   "came_back": [
-    {
-      "place": "www.faitsetcauses.com",
-      "before": {
-        "day": 25,
-        "entrance": "http://web.archive.org/web/20121231150150/http://www.faitsetcauses.com/2012/11/28/le-droit-dauteur-renouvele/",
-        "knew": 15,
-        "of": 136,
-        "pages": 8,
-        "title": "Le droit d’auteur renouvelé | FAITS ET C",
-        "unread": 6,
-        "vocabulary": 49
-      },
-      "now": {
-        "entrance": "http://web.archive.org/web/20121231150150/http://www.faitsetcauses.com/2012/11/28/le-droit-dauteur-renouvele/",
-        "title": "Le droit d’auteur renouvelé | FAITS ET C",
-        "day": 66,
-        "vocabulary": 911,
-        "knew": 80,
-        "of": 886,
-        "pages": 5,
-        "unread": 0
-      }
-    },
     {
       "place": "www.aozora.gr.jp",
       "before": {
@@ -16559,9 +16561,32 @@
         "pages": 9,
         "unread": 0
       }
+    },
+    {
+      "place": "sayaka.sweet.coocan.jp",
+      "before": {
+        "day": 35,
+        "entrance": "https://web.archive.org/web/20171005211259/http://sayaka.sweet.coocan.jp/",
+        "knew": 56,
+        "of": 359,
+        "pages": 2,
+        "title": "あおきさやか公式サイト あおきさやかweb",
+        "unread": 0,
+        "vocabulary": 294
+      },
+      "now": {
+        "entrance": "https://web.archive.org/web/20171005211259/http://sayaka.sweet.coocan.jp/",
+        "title": "あおきさやか公式サイト あおきさやかweb",
+        "day": 80,
+        "vocabulary": 1055,
+        "knew": 63,
+        "of": 362,
+        "pages": 2,
+        "unread": 0
+      }
     }
   ],
-  "woke_at": "2026-11-30 14",
+  "woke_at": "2026-11-30 15",
   "blog_titles": {
     "seen": 78,
     "closed": 2,
