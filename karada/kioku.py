@@ -124,7 +124,7 @@ SPREAD_OUT = {
     # 言葉の切れ目の手がかり(2026-12-01、kireme.py)
     "tsunagi": 1, "kanji_ato": 4, "hiragana_words": 8,
     # 文の骨組み。何の動きに、どのつなぎで、何が結ばれていたか(2026-12-01、honegumi.py)
-    "honegumi": 16, "tsunagi_of": 16,
+    "honegumi": 16, "tsunagi_of": 16, "tachiba": 16,
 }  # 記録の名前 → 束の数
 
 # 束に分けても、出会った言葉は一日に四千語ほど増えていて、十年で千六百万語を越える。
