@@ -18,11 +18,15 @@
 #   片仮名の言葉のすぐあとに来るひらがな。片仮名の言葉はほとんどが物の名前で、
 #   そのあとに来るのは「の」「を」「から」のような、言葉と言葉をつなぐもの。
 #   あとでひらがなが閉じる(次が漢字や片仮名や句読点になる)ことの多いものを、つなぎとみなす。
+#   二字以上の漢字の言葉のあとにも同じくらい来るものだけにする。片仮名のあとだけに来る
+#   「る」「す」は、「ハマる」「キープする」のような片仮名の動きの言葉の終わりで、つなぎではない
 # 一字の漢字のあと(kanji_ato)
 #   「日が」「本を」のように、つなぎだけが続く字は物の名前。
 #   「書く」「読んだ」のように、つなぎでないひらがなが続く字は、送りがなを持つ言葉。
 # ひらがなの言葉(hiragana_words)
 #   両端が、句読点や漢字との境か、強いつなぎで切れていたひらがなのかけら。「まだ」「あなた」「ときどき」。
+#   一字の漢字のあとの送りがなの中に出てきた数も一緒に数え、そちらのほうがずっと多いものは
+#   言葉ではなく言葉の終わり方とみなす。「らない」「ている」「れた」
 #
 # 字の形から分かることだけは、はじめから知っている。小さい字(っ ゃ ょ …)と「ん」は、
 # 言葉の頭に来ない。字を覚える時に一緒に覚える、書き方の決まり。
@@ -38,12 +42,21 @@ KIREME_OTHER = re.compile(ALSO_WRITTEN[1:])
 TSUNAGI_LONGEST = 3  # つなぎとして見るのは、三字まで
 TSUNAGI_FROM = 8  # これだけ見かけたものから、つなぎかどうかを決める
 TSUNAGI_CLOSES = 0.5  # あとが閉じる(か、またつなぎが続く)のがこれだけあれば、つなぎ
-TSUNAGI_STRONG = 0.85  # これだけ閉じるつなぎは強い。ひらがなの言葉の端に使う
+TSUNAGI_STRONG = 0.8  # これだけ閉じる一字のつなぎは強い。ひらがなの言葉の端に使う
+# 一字のつなぎは、片仮名のあとに来るひらがなの、これだけの割合を占めていること。
+# 「ま」「ら」のように、たまたま片仮名のあとに来た字をつなぎにしないように
+TSUNAGI_ONE_CHAR_SHARE = 0.005
 TSUNAGI_RESTS_KEPT = 30  # つなぎのあとに何が続いたかは、これだけまで覚える
+TSUNAGI_KEPT = 20000  # つなぎの手がかりの記録は、これだけまで
+# 二字以上の漢字のあとにも、片仮名のあとの割合のこれだけは来ていないと、つなぎとみなさない
+TSUNAGI_AFTER_KANJI_TOO = 0.2
+TSUNAGI_TOTALS = "*"  # つなぎの記録のうち、片仮名のあと・漢字のあとに来たひらがなの総数をしまう名前
 KANJI_ATO_FROM = 3  # 一字の漢字は、これだけ見かけたら物の名前か送りがなの字かを決める
 KANJI_IS_A_NAME = 0.5  # つなぎだけが続いたのがこれだけあれば、物の名前
 HIRAGANA_WORD_FROM = 3  # ひらがなの言葉は、これだけ見かけたら言葉とみなす
 HIRAGANA_WORDS_KEPT = 20000  # ひらがなの言葉の記録は、これだけまで
+# 送りがなの中で見たのが、言葉として見たののこれだけ倍より多ければ、言葉の終わり方
+ENDING_OVER_WORD = 2
 NEVER_FIRST = set("ぁぃぅぇぉっゃゅょゎゕゖん")  # 言葉の頭に来ない字
 # 見つけたものを使い始めるのは、片仮名のあとのひらがなをこれだけ見てから。それまでは前の切り方
 KIREME_READY_AFTER = 300
@@ -91,7 +104,8 @@ def kind_of_piece(piece):
 
 def tsunagi_seen():
     """片仮名の言葉のあとに、ひらがなが来たのを見た回数。"""
-    return sum(record[0] for unit, record in KIREME["tsunagi"].items() if len(unit) == 1)
+    totals = KIREME["tsunagi"].get(TSUNAGI_TOTALS)
+    return totals[0] if totals else 0
 
 
 def kireme_now():
@@ -100,33 +114,55 @@ def kireme_now():
     if KIREME_NOW["seen"] == seen:
         return KIREME_NOW
     tsunagi = KIREME["tsunagi"]
+    after_kata, after_kanji = (tsunagi.get(TSUNAGI_TOTALS) or [0, 0])[:2]
 
     def closes(unit):
         n, closed = tsunagi[unit][0], tsunagi[unit][1]
         return closed / n if n else 0
 
+    def also_after_kanji(unit):
+        record = tsunagi[unit]
+        kanji = record[3] if len(record) > 3 else 0
+        if not after_kata or not after_kanji:
+            return False
+        return kanji / after_kanji >= TSUNAGI_AFTER_KANJI_TOO * record[0] / after_kata
+
+    candidates = {
+        unit for unit, record in tsunagi.items()
+        if unit != TSUNAGI_TOTALS and record[0] >= TSUNAGI_FROM and also_after_kanji(unit)
+    }
     units = {}
-    for unit, (n, closed, rests) in tsunagi.items():
-        if n < TSUNAGI_FROM:
-            continue
-        # あとにまたつなぎが続くのも、閉じたのと同じに数える(「には」「からの」)
-        more = sum(
-            k for rest, k in rests.items()
-            if any(
-                first in tsunagi and tsunagi[first][0] >= TSUNAGI_FROM and closes(first) >= TSUNAGI_CLOSES
-                for first in (rest[:1], rest[:2])
-            )
-        )
-        if (closed + more) / n >= TSUNAGI_CLOSES:
-            units[unit] = n
+    # 一字のつなぎ。あとがそのまま閉じるものだけ
+    for unit in candidates:
+        if len(unit) == 1 and closes(unit) >= TSUNAGI_CLOSES and tsunagi[unit][0] >= TSUNAGI_ONE_CHAR_SHARE * after_kata:
+            units[unit] = tsunagi[unit][0]
+
+    def made_of_units(rest):
+        return not rest or any(rest[:size] in units and made_of_units(rest[size:]) for size in range(1, len(rest) + 1))
+
+    # 二字、三字のつなぎ。閉じるか、あとに一字のつなぎが続くもの(「から」「からの」)。
+    # 頭がつなぎで、残りがつなぎでないものは、つなぎのあとに言葉が始まっただけ(「を|もっと」)
+    for size in (2, 3):
+        for unit in candidates:
+            if len(unit) != size:
+                continue
+            if any(unit[:cut] in units and not made_of_units(unit[cut:]) for cut in range(1, size)):
+                continue
+            n, closed, rests = tsunagi[unit][:3]
+            more = sum(k for rest, k in rests.items() if rest[:1] in units)
+            if (closed + more) / n >= TSUNAGI_CLOSES:
+                units[unit] = n
     hiragana = {
-        word for word, n in KIREME["hiragana_words"].items()
-        if n >= HIRAGANA_WORD_FROM and word[0] not in NEVER_FIRST
+        word for word, (alone, in_okurigana) in KIREME["hiragana_words"].items()
+        if alone >= HIRAGANA_WORD_FROM and word[0] not in NEVER_FIRST
+        and in_okurigana <= ENDING_OVER_WORD * alone
     }
     KIREME_NOW.update(
         seen=seen,
         units=units,
-        strong={unit for unit in units if len(unit) >= 2 or closes(unit) >= TSUNAGI_STRONG},
+        # ひらがなの言葉の端に使うのは、よく閉じる一字のつなぎだけ。二字以上のつなぎには
+        # 「した」「します」のような終わり方も入っていて、そこで切ると「しま|した」の「しま」が言葉になる
+        strong={unit for unit in units if len(unit) == 1 and closes(unit) >= TSUNAGI_STRONG},
         hiragana=hiragana,
     )
     return KIREME_NOW
@@ -164,11 +200,23 @@ def notice_where_words_break(text):
         if kind_of_piece(piece) != "hira":
             continue
         left = pieces[at - 1] if at else ""
-        if kind_of_piece(left) == "kata" and len(left) >= 2:
+        if kind_of_piece(left) == "kanji" and len(left) >= 2:
+            totals = tsunagi.setdefault(TSUNAGI_TOTALS, [0, 0])
+            totals[1] += 1
             for size in range(1, TSUNAGI_LONGEST + 1):
                 if len(piece) < size:
                     break
-                record = tsunagi.setdefault(piece[:size], [0, 0, {}])
+                record = tsunagi.setdefault(piece[:size], [0, 0, {}, 0])
+                while len(record) < 4:
+                    record.append(0)
+                record[3] += 1
+        if kind_of_piece(left) == "kata" and len(left) >= 2:
+            totals = tsunagi.setdefault(TSUNAGI_TOTALS, [0, 0])
+            totals[0] += 1
+            for size in range(1, TSUNAGI_LONGEST + 1):
+                if len(piece) < size:
+                    break
+                record = tsunagi.setdefault(piece[:size], [0, 0, {}, 0])
                 record[0] += 1
                 if len(piece) == size:
                     record[1] += 1
@@ -191,15 +239,30 @@ def notice_where_words_break(text):
             record[0] += 1
             if piece in now["units"]:
                 record[1] += 1
-            continue  # 送りがなかもしれないので、ひらがなの言葉は数えない
+                continue
+            # 送りがなかもしれないので、ひらがなの言葉としては数えない。
+            # かわりに、送りがなの中(二字め以降)に出てきたかけらを、終わり方として数える
+            stop = next((at for at in range(1, len(piece)) if piece[at] in now["strong"]), len(piece))
+            tail = piece[:stop]
+            for start in range(1, len(tail)):
+                for end in range(start + 2, min(len(tail), start + HIRAGANA_PIECE_LONGEST) + 1):
+                    record = words.get(tail[start:end])
+                    if record is not None:
+                        record[1] += 1
+            continue
         if not now["strong"]:
             continue
         for word in cut_by(piece, now["strong"]):
             if 2 <= len(word) <= HIRAGANA_PIECE_LONGEST:
-                words[word] = words.get(word, 0) + 1
+                words.setdefault(word, [0, 0])[0] += 1
+    if len(tsunagi) > TSUNAGI_KEPT:
+        # 一度しか見ていないものから手放す
+        once = [u for u, r in tsunagi.items() if u != TSUNAGI_TOTALS and r[0] + (r[3] if len(r) > 3 else 0) <= 1]
+        for unit in once[: len(tsunagi) - TSUNAGI_KEPT]:
+            tsunagi.pop(unit)
     if len(words) > HIRAGANA_WORDS_KEPT:
         # 一度しか見ていないものから手放す
-        for word in [w for w, n in words.items() if n <= 1][: len(words) - HIRAGANA_WORDS_KEPT]:
+        for word in [w for w, n in words.items() if n[0] <= 1][: len(words) - HIRAGANA_WORDS_KEPT]:
             words.pop(word)
 
 
@@ -290,6 +353,8 @@ def words_in(text, with_tsunagi=False, known=()):
     if not kireme_is_ready():
         return WORD_CANDIDATE.findall(text)
     now = kireme_now()
+    if not isinstance(known, (set, frozenset, dict)):
+        known = set(known)
     pieces = KIREME_PIECE.findall(text)
     found = []
     for at, piece in enumerate(pieces):
