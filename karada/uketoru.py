@@ -32,6 +32,8 @@ def absorb(state, text, pattern=WORD_CANDIDATE, only_known=False):
         # 読みながら、言葉の切れ目を見つけていく(kireme.py)。自分の書いたものからは見つけない
         if not only_known:
             notice_where_words_break(text)
+            # 文の骨組みも読む。誰が・何を・どうした(honegumi.py)
+            notice_how_sentences_are_built(state, text)
         found = words_in(text, known=state.get("learned_words") or ())
 
     # そのページが何の話だったか。繰り返し出てきた言葉は強く残る。

@@ -54,6 +54,7 @@ KARADA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "karada")
 KARADA_PARTS = (
     "kimari",
     "kireme",
+    "honegumi",
     "kioku",
     "ashidori",
     "kariru",

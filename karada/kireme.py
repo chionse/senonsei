@@ -345,13 +345,15 @@ def split_long_kanji(run, known):
     return best[size][1] or [run]
 
 
-def words_in(text, with_tsunagi=False, known=()):
-    """文から言葉を拾う。見つけた切れ目がまだ少ないうちは、前の切り方のまま。
+def pieces_in(text, known=()):
+    """文を、言葉とつなぎの並びにする。(種類, かけら) の並び。
 
-    with_tsunagi なら、つなぎも ("の" のように) 並びに入れる。文の骨組みを読む時に使う。
+    種類は name(漢字や片仮名の言葉、物の名前が多い)、okurigana(送りがなを持つ言葉。
+    動きや様子を表すことが多い)、hira(ひらがなの言葉)、tsunagi(つなぎ)、other(数字や英字など)。
+    見つけた切れ目がまだ少ないうちは、前の切り方のまま、種類は old。
     known は、長い漢字の並びを切る時に頼る、知っている言葉。"""
     if not kireme_is_ready():
-        return WORD_CANDIDATE.findall(text)
+        return [("old", word) for word in WORD_CANDIDATE.findall(text)]
     now = kireme_now()
     if not isinstance(known, (set, frozenset, dict)):
         known = set(known)
@@ -360,16 +362,16 @@ def words_in(text, with_tsunagi=False, known=()):
     for at, piece in enumerate(pieces):
         kind = kind_of_piece(piece)
         if kind == "edge":
-            found.extend(KIREME_OTHER.findall(piece))
+            found.extend(("other", one) for one in KIREME_OTHER.findall(piece))
         elif kind == "kata":
             if len(piece) >= 2:
-                found.append(piece)
+                found.append(("name", piece))
         elif kind == "kanji":
             following = kind_of_piece(pieces[at + 1]) if at + 1 < len(pieces) else "edge"
             if len(piece) >= 5:
-                found.extend(split_long_kanji(piece, known))
+                found.extend(("name", one) for one in split_long_kanji(piece, known))
             elif len(piece) >= 2 or following in ("hira", "edge"):
-                found.append(piece)
+                found.append(("name", piece))
         else:
             left = pieces[at - 1] if at else ""
             left_kind = kind_of_piece(left)
@@ -379,13 +381,20 @@ def words_in(text, with_tsunagi=False, known=()):
                 after = left_kind
             for how, bit in cut_the_hiragana(piece, after, now):
                 if how == "okurigana":
-                    if found and found[-1] == left:
-                        found[-1] = left + bit
+                    if found and found[-1] == ("name", left):
+                        found[-1] = ("okurigana", left + bit)
                     else:
-                        found.append(left + bit)
+                        found.append(("okurigana", left + bit))
                 elif how == "tsunagi":
-                    if with_tsunagi:
-                        found.append(bit)
+                    found.append(("tsunagi", bit))
                 elif how in ("word", "new"):
-                    found.append(bit)
+                    found.append(("hira", bit))
     return found
+
+
+def words_in(text, with_tsunagi=False, known=()):
+    """文から言葉を拾う。見つけた切れ目がまだ少ないうちは、前の切り方のまま。
+
+    with_tsunagi なら、つなぎも ("の" のように) 並びに入れる。
+    known は、長い漢字の並びを切る時に頼る、知っている言葉。"""
+    return [one for kind, one in pieces_in(text, known) if with_tsunagi or kind != "tsunagi"]
