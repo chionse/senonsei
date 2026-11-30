@@ -981,10 +981,12 @@ article.yomimono .article-head {
   flex: 1;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  /* 枠は、上の横線と左の縦線に、きわきわまで寄せる(2026-11-26、彼女が選んだ)。
-     列のあいだの空き(2rem)と、上の空き(1rem)を、4px だけ残して詰める */
+  /* 枠は下までいっぱいにのばす(2026-11-30、彼女が決めた) */
+  align-items: stretch;
+  /* 枠は、上と下の横線と左の縦線に、きわきわまで寄せる(2026-11-26、彼女が選んだ)。
+     列のあいだの空き(2rem)と、上下の空き(1rem)を、4px だけ残して詰める */
   margin-top: calc(4px - 1rem);
+  margin-bottom: calc(4px - 1rem);
   margin-left: calc(4px - 2rem);
 }
 
@@ -997,11 +999,12 @@ article.yomimono .article-head {
   min-width: 0;
   max-width: 26rem;
   margin-right: auto;
-  /* 選んだ日のブログを枠で囲む(2026-11-26、彼女が選んだ)。
-     枠の幅は右の線の端まで、高さは中身なり。
-     色はタイトルロゴの色から、日ごとに一色(--waku。blog_manager.py の color_of_the_day) */
+  /* 選んだ日のブログを、コメントと同じ薄い青の枠で囲む(2026-11-26、彼女が選んだ)。
+     枠の幅は右の線の端まで、高さは下の線まで。
+     日ごとにタイトルロゴの色を変えていたこともあったが、うるさくなってきたので
+     薄い青一色に戻した(2026-11-30、彼女が決めた) */
   flex: 1;
-  border: 2px solid var(--waku, var(--line-color));
+  border: 2px solid var(--line-color);
 }
 
 .log-view .entry-title {
