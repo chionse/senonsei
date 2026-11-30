@@ -82,6 +82,10 @@ def run_today():
                 f"読んだ文の骨組みを、覚える前に当ててみた(今日): つなぎは{tried_unit}のうち{hit_unit}"
                 f"({hit_unit / tried_unit:.0%})、相手は{tried}のうち{hit}({hit / max(1, tried):.0%})"
             )
+        # 覚えた言葉を一つ選んで、意味の近い言葉を思い浮かべる(honegumi.py、段階の三)
+        thought = think_of_close_words(state)
+        if thought and thought[1]:
+            print(f"「{thought[0]}」に近い言葉: {'、'.join(thought[1])}")
     keep_a_note_of_today(state, seen_titles)
     # 歩けば行き先が変わる。歩いたあとに作り直す
     state["where_it_will_go"] = where_it_will_go(state)

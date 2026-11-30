@@ -109,6 +109,8 @@ def notice_how_sentences_are_built(state, text):
         if held is not None:
             remember_a_form(held, "e", token)
     today = f"{now_in_japan():%Y-%m-%d}"
+    if GUESSED_TODAY["day"] != today:
+        GUESSED_TODAY["day"], GUESSED_TODAY["seen"] = today, set()
     for partner, unit, token in bones:
         # 「分かる日」は、動きの言葉のほうを要にする
         if unit == HONEGUMI_DESCRIBES:
@@ -120,8 +122,14 @@ def notice_how_sentences_are_built(state, text):
         held = record.setdefault(head, {"n": 0, "p": {}})
         # 覚える前に、当ててみる。動きの言葉に結ばれたものだけ。「分かる日」のような説明と、
         # 「AのB」は、何でも結ばれうるので当てる骨組みに入れない
+        first_time_today = (partner, unit, head) not in GUESSED_TODAY["seen"]
         if unit not in (HONEGUMI_DESCRIBES, "の"):
             guess_before_learning(state, today, held, unit, partner, head)
+        # 意味の近さのために、その言葉がどこに立っていたかを数える。同じ日に同じ骨組みは一度だけ
+        if first_time_today:
+            if unit == "の":
+                GUESSED_TODAY["seen"].add((partner, unit, head))
+            notice_where_it_stands(state, partner, unit, head)
         held["n"] += 1
         if unit not in (HONEGUMI_DESCRIBES, "の"):
             remember_a_form(held, "w", token)
@@ -144,6 +152,7 @@ def notice_how_sentences_are_built(state, text):
                 key=lambda one: sum(held["p"][one].values()),
             )
             held["p"].pop(weakest)
+    tidy_where_words_stand(state)
     ties_of = state.get("tsunagi_of") or {}
     if len(ties_of) > TSUNAGI_OF_KEPT:
         once = [word for word, ties in ties_of.items() if sum(ties.values()) <= 1]
@@ -371,3 +380,108 @@ def speak_from_bones(state, how_long, toward=None):
     if len("".join(said)) < how_long:
         said.append("。")
     return said
+
+
+# ---- 意味の近さ ----
+#
+# 段階の三(2026-12-01、彼女と決めた):「本を読む」と「文章を読む」が似た意味だと分かる。
+# 同じ動きに、同じつなぎで結ばれる言葉どうしは、意味が近い。「本を読む」「資料を読む」
+# 「台本を読む」。言葉ごとに、どの動きにどのつなぎで結ばれたか(立場、tachiba)を数えておき、
+# 立場の重なりで近さを測る。どこにでも出てくる立場(「〜をする」)は、近さの手がかりとして軽くする。
+#
+# 本物のページ 307 枚で試すと、「先生」に近いのは「専門家・棋士・料理家・医師」、
+# 「本」に近いのは「台本・資料・映画」だった。読むほど確かになっていく。
+
+TACHIBA_KEPT = 15000  # 立場を覚えておく言葉の数
+TACHIBA_PER_WORD = 16  # 一つの言葉について覚えておく立場の数
+CLOSE_FROM = 4  # 立場をこれだけ持つ言葉どうしで、近さを測る
+TACHIBA_NOW = {"version": None, "vectors": {}, "norms": {}}
+
+
+def notice_where_it_stands(state, partner, unit, head):
+    """その言葉が、どの動きにどのつなぎで結ばれたかを数える。"""
+    if unit == HONEGUMI_DESCRIBES or is_a_question_word(partner):
+        return
+    stands = state.setdefault("tachiba", {}).setdefault(partner, {})
+    place = f"{head}\t{unit}"
+    stands[place] = stands.get(place, 0) + 1
+    if len(stands) > TACHIBA_PER_WORD:
+        stands.pop(min((one for one in stands if one != place), key=stands.get))
+    TACHIBA_NOW["version"] = None
+
+
+def tidy_where_words_stand(state):
+    tachiba = state.get("tachiba") or {}
+    if len(tachiba) > TACHIBA_KEPT:
+        once = [word for word, stands in tachiba.items() if sum(stands.values()) <= 1]
+        for word in once[: len(tachiba) - TACHIBA_KEPT]:
+            tachiba.pop(word)
+
+
+def where_words_stand(state):
+    """近さを測るための、言葉ごとの立場の重み。一度数えたら、立場が増えるまで使い回す。"""
+    tachiba = state.get("tachiba") or {}
+    version = (id(tachiba), len(tachiba), sum(len(one) for one in tachiba.values()))
+    if TACHIBA_NOW["version"] == version:
+        return TACHIBA_NOW
+    totals = {}
+    for stands in tachiba.values():
+        for place, n in stands.items():
+            totals[place] = totals.get(place, 0) + n
+    everything = sum(totals.values()) or 1
+    vectors, norms = {}, {}
+    for word, stands in tachiba.items():
+        if len(stands) < CLOSE_FROM:
+            continue
+        own = sum(stands.values())
+        # どこにでも出てくる立場は軽く、その言葉らしい立場は重く
+        weights = {
+            place: math.log(n * everything / (own * totals[place]))
+            for place, n in stands.items()
+        }
+        weights = {place: w for place, w in weights.items() if w > 0}
+        if weights:
+            vectors[word] = weights
+            norms[word] = math.sqrt(sum(w * w for w in weights.values()))
+    TACHIBA_NOW.update(version=version, vectors=vectors, norms=norms, sharing=None)
+    return TACHIBA_NOW
+
+
+def closeness_in(now, one, other):
+    a, b = now["vectors"].get(one), now["vectors"].get(other)
+    if not a or not b:
+        return 0.0
+    return sum(w * b.get(place, 0) for place, w in a.items()) / (now["norms"][one] * now["norms"][other])
+
+
+def how_close(state, one, other):
+    """二つの言葉の意味がどれだけ近いか。0 から 1。立場をあまり知らなければ 0。"""
+    return closeness_in(where_words_stand(state), one, other)
+
+
+def close_words(state, word, how_many=5):
+    """意味の近い言葉。近い順。同じ立場を一つでも持つ言葉だけを比べる。"""
+    now = where_words_stand(state)
+    mine = now["vectors"].get(word)
+    if not mine:
+        return []
+    sharing = now.get("sharing")
+    if sharing is None:
+        sharing = now["sharing"] = {}
+        for other, places in now["vectors"].items():
+            for place in places:
+                sharing.setdefault(place, []).append(other)
+    others = {other for place in mine for other in sharing.get(place, ()) if other != word}
+    scored = [(closeness_in(now, word, other), other) for other in others]
+    return [other for closeness, other in sorted(scored, reverse=True)[:how_many] if closeness > 0]
+
+
+def think_of_close_words(state):
+    """覚えた言葉を一つ選んで、意味の近い言葉を思い浮かべる。(言葉, 近い言葉の並び)。"""
+    known = set(state.get("learned_words") or [])
+    now = where_words_stand(state)
+    choices = [word for word in now["vectors"] if word in known]
+    if not choices:
+        return None
+    word = random.choice(choices)
+    return word, close_words(state, word)
