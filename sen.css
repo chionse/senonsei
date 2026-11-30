@@ -947,6 +947,10 @@ article.yomimono .article-head {
   flex: 0 0 auto;
   border-right: 1px solid var(--line-color);
   padding-right: 0.8rem;
+  /* 区切りの縦線は、上の横線にくっつける(2026-12-01、彼女が決めた)。
+     上の空き(1rem)ぶん線だけを上へのばし、日付の位置は変えない */
+  margin-top: -1rem;
+  padding-top: 1rem;
   font-size: 16px;
   display: flex;
   gap: 0.9rem;
