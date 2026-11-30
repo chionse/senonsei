@@ -35,32 +35,7 @@ with concurrent.futures.ThreadPoolExecutor(8) as pool:
     for got in pool.map(visit, doors):
         texts.extend(t for t in got if s.JAPANESE.search(t or ""))
 print(f"読めたページ {len(texts)} 枚、{sum(map(len, texts))} 字、{time.time() - began:.0f} 秒", flush=True)
+os.makedirs("kireme_out", exist_ok=True)
+json.dump(texts, open("kireme_out/texts.json", "w", encoding="utf-8"), ensure_ascii=False)
 
-state = json.load(open("senonsei_state.json", encoding="utf-8"))
-known = set(state.get("learned_words") or [])
-score(s.WORD_CANDIDATE.findall, "前の切り方")
-s.remember_where_words_break({})
-began = time.time()
-for text in texts:
-    s.notice_where_words_break(text)
-print(f"学ぶのにかかった時間 {time.time() - began:.1f} 秒 / 片仮名のあとを見た数 {s.tsunagi_seen()} / 使い始め {s.kireme_is_ready()}")
-now = s.kireme_now()
-print("つなぎ:", sorted(now["units"], key=lambda u: -now["units"][u]))
-print("強いつなぎ:", sorted(now["strong"]))
-words = s.KIREME["hiragana_words"]
-print("ひらがなの言葉(多い順):", [w for w, n in sorted(words.items(), key=lambda kv: -kv[1])[:150]])
-kanji = s.KIREME["kanji_ato"]
-print("一字の漢字:", {k: v for k, v in sorted(kanji.items(), key=lambda kv: -kv[1][0])[:60]})
-print("記録の大きさ:", {k: len(json.dumps(v, ensure_ascii=False)) for k, v in s.KIREME.items()})
-began = time.time()
-for text in texts[:50]:
-    s.words_in(text, known=known)
-print(f"切るのにかかった時間(50枚) {time.time() - began:.1f} 秒")
-score(lambda t: s.words_in(t, known=known), "見つけた切れ目で切る", show=True)
-print("骨組み:", s.words_in("まだ、この文章を読んでも意味が分からないかもね。いつか、分かる日が来るといいな。", with_tsunagi=True))
-sample = random.sample(texts, min(6, len(texts)))
-for text in sample:
-    bit = text[:160].replace("\n", " ")
-    print("\n原文:", bit)
-    print("前  :", " ".join(s.WORD_CANDIDATE.findall(bit)))
-    print("今  :", " ".join(s.words_in(bit, known=known)))
+print('読んだ文を置きました')
