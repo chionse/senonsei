@@ -23,6 +23,23 @@ HONEGUMI_DESCRIBES = "→"  # 動きの言葉が、すぐあとの名前を説�
 HONEGUMI_PARTNERS_KEPT = 12  # 一つの要の言葉の、一つのつなぎについて覚えておく相手の数
 HONEGUMI_TSUNAGI_KEPT = 8  # 一つの要の言葉について覚えておく、つなぎの数
 HONEGUMI_KEPT = 20000  # 要の言葉の数は、これだけまで
+TSUNAGI_OF_KEPT = 30000  # どのつなぎで結ばれてきたかを覚えておく言葉の数
+TSUNAGI_OF_UNITS_KEPT = 6  # 一つの言葉について覚えておく、つなぎの数
+
+# 分かったかを自分で測る(2026-12-01、彼女と決めた段階の五)。
+# 骨組みを一つ読むたびに、覚える前に、二つのことを当ててみる。
+# 一、相手:「◯◯を読む」の◯◯を、それまでに覚えた「読」の「を」の相手から当てる。
+#     読むものはいろいろなので、なかなか当たらない。たくさん読むほど、少しずつ当たるようになる。
+# 二、つなぎ:「本 ◯ 読む」の◯を当てる。前に「本」と「読」が結ばれていたら、その時のつなぎ。
+#     初めての組み合わせなら、「本」がいつもどのつなぎで結ばれてきたか(tsunagi_of)と、
+#     「読」にどのつなぎがよく結ばれてきたかを合わせて選ぶ。「公園」は「で」、「私」は「は」。
+# 当たる割合が日ごとに上がっていけば、前より文が分かってきたと言える
+HONEGUMI_GUESSES = 5  # 多い順にこれだけ挙げて、その中にあれば当たり
+HONEGUMI_GUESS_FROM = 3  # その要とつなぎで、これだけ覚えてからでないと当てようとしない
+WAKARI_DAYS_KEPT = 400  # 何日ぶん残すか
+# 同じ日に同じ骨組みを何度読んでも、当てるのは一度だけ。サイトの見出しや案内のように
+# どのページにも並んでいる文で、当たりが水増しされないように(この一回の目覚めのあいだだけ覚える)
+GUESSED_TODAY = {"day": None, "seen": set()}
 
 
 def head_of(token):
@@ -73,6 +90,7 @@ def notice_how_sentences_are_built(state, text):
     if not bones:
         return []
     record = state.setdefault("honegumi", {})
+    today = f"{now_in_japan():%Y-%m-%d}"
     for partner, unit, token in bones:
         # 「分かる日」は、動きの言葉のほうを要にする
         if unit == HONEGUMI_DESCRIBES:
@@ -82,7 +100,16 @@ def notice_how_sentences_are_built(state, text):
         else:
             head = head_of(token)
         held = record.setdefault(head, {"n": 0, "p": {}})
+        # 覚える前に、当ててみる。動きの言葉に結ばれたものだけ。「分かる日」のような説明と、
+        # 「AのB」は、何でも結ばれうるので当てる骨組みに入れない
+        if unit not in (HONEGUMI_DESCRIBES, "の"):
+            guess_before_learning(state, today, held, unit, partner, head)
         held["n"] += 1
+        if unit not in (HONEGUMI_DESCRIBES, "の"):
+            ties = state.setdefault("tsunagi_of", {}).setdefault(partner, {})
+            ties[unit] = ties.get(unit, 0) + 1
+            if len(ties) > TSUNAGI_OF_UNITS_KEPT:
+                ties.pop(min((one for one in ties if one != unit), key=ties.get))
         partners = held["p"].setdefault(unit, {})
         partners[partner] = partners.get(partner, 0) + 1
         if len(partners) > HONEGUMI_PARTNERS_KEPT:
@@ -94,12 +121,75 @@ def notice_how_sentences_are_built(state, text):
                 key=lambda one: sum(held["p"][one].values()),
             )
             held["p"].pop(weakest)
+    ties_of = state.get("tsunagi_of") or {}
+    if len(ties_of) > TSUNAGI_OF_KEPT:
+        once = [word for word, ties in ties_of.items() if sum(ties.values()) <= 1]
+        for word in once[: len(ties_of) - TSUNAGI_OF_KEPT]:
+            ties_of.pop(word)
     if len(record) > HONEGUMI_KEPT:
         # 一度しか見ていない要から手放す
         once = [head for head, held in record.items() if held["n"] <= 1]
         for head in once[: len(record) - HONEGUMI_KEPT]:
             record.pop(head)
     return bones
+
+
+def guess_before_learning(state, today, held, unit, partner, head=None):
+    """覚える前に、相手を当ててみる。当てられるだけ覚えていなければ、何もしない。"""
+    if GUESSED_TODAY["day"] != today:
+        GUESSED_TODAY["day"], GUESSED_TODAY["seen"] = today, set()
+    if (partner, unit, head) in GUESSED_TODAY["seen"]:
+        return
+    GUESSED_TODAY["seen"].add((partner, unit, head))
+    partners = held["p"].get(unit) or {}
+    wakari = state.setdefault("wakari", {})
+    # [相手を当てようとした数, 当たった数, 当たらなくても前に一度は結ばれていた数,
+    #  つなぎを当てようとした数, 当たった数]
+    day = wakari.setdefault(today, [0, 0, 0, 0, 0])
+    while len(day) < 5:
+        day.append(0)
+    # 二、つなぎ。この要の言葉に、何か一つでも結ばれてきたなら当ててみる
+    if held["p"]:
+        before = [one for one, met in held["p"].items() if partner in met and one not in (HONEGUMI_DESCRIBES, "の")]
+        usual = {
+            one: sum(met.values()) for one, met in held["p"].items() if one not in (HONEGUMI_DESCRIBES, "の")
+        }
+        ties = (state.get("tsunagi_of") or {}).get(partner) or {}
+        if before:
+            guess = max(before, key=lambda one: held["p"][one][partner])
+        elif ties and usual:
+            # その言葉のいつものつなぎと、その動きのいつものつなぎを掛け合わせる
+            total_ties, total_usual = sum(ties.values()), sum(usual.values())
+            guess = max(
+                set(ties) | set(usual),
+                key=lambda one: (ties.get(one, 0) + 0.5) / total_ties * (usual.get(one, 0) + 0.5) / total_usual,
+            )
+        elif usual:
+            guess = max(usual, key=usual.get)
+        else:
+            guess = max(ties, key=ties.get) if ties else None
+        if guess:
+            day[3] += 1
+            if guess == unit:
+                day[4] += 1
+    # 一、相手
+    if sum(partners.values()) >= HONEGUMI_GUESS_FROM:
+        guesses = sorted(partners, key=partners.get, reverse=True)[:HONEGUMI_GUESSES]
+        day[0] += 1
+        if partner in guesses:
+            day[1] += 1
+        if partner in partners:
+            day[2] += 1
+    if len(wakari) > WAKARI_DAYS_KEPT:
+        for old in sorted(wakari)[: len(wakari) - WAKARI_DAYS_KEPT]:
+            wakari.pop(old)
+
+
+def how_well_it_guessed(state, today):
+    """その日、読んだ骨組みをどれだけ当てられたか。
+    (相手を当てようとした数, 当たった数, 前に一度は結ばれていた数, つなぎを当てようとした数, 当たった数)。"""
+    day = list((state.get("wakari") or {}).get(today) or [])
+    return tuple((day + [0, 0, 0, 0, 0])[:5])
 
 
 def what_goes_with(state, word, unit=None):

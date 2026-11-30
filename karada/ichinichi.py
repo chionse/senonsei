@@ -76,6 +76,12 @@ def run_today():
         seen_titles = walk.get("seen") or [] if walk.get("date") == today else []
     else:
         seen_titles = take_a_walk(state, today, now)
+        tried, hit, known_pair, tried_unit, hit_unit = how_well_it_guessed(state, today)
+        if tried_unit:
+            print(
+                f"読んだ文の骨組みを、覚える前に当ててみた(今日): つなぎは{tried_unit}のうち{hit_unit}"
+                f"({hit_unit / tried_unit:.0%})、相手は{tried}のうち{hit}({hit / max(1, tried):.0%})"
+            )
     keep_a_note_of_today(state, seen_titles)
     # 歩けば行き先が変わる。歩いたあとに作り直す
     state["where_it_will_go"] = where_it_will_go(state)
