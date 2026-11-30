@@ -51,6 +51,8 @@ def load_state():
             "learned_on": {},  # 言葉 → それを覚えた日
             "notes": [],
         }
+    # 言葉の切れ目の手がかり。読むたびに、ここへ書き足していく
+    remember_where_words_break(state)
     # 頭(四つめの記憶)。まだ無ければ、今までの記憶から組み立てる。
     # 頭でこけたら、頭なしで今日を過ごす。その時は頭の記憶にも触らない
     state["atama"] = head_does(atama.load, state, how_it_reads(), now_in_japan())
@@ -74,7 +76,7 @@ def head_does(what, *args, default=None, **kwargs):
 def how_it_reads():
     """頭を組み立てる時に、今までの記憶をどう読むか。歩く時と同じ読み方で。"""
     return {
-        "words_in": WORD_CANDIDATE.findall,
+        "words_in": words_in,
         "names_in": names_in_brackets,
         "things_in": names_in_what_it_saw,
         "home": words_left_at_home,
@@ -119,6 +121,8 @@ SPREAD_OUT = {
     # 記憶のファイル一つのままだと GitHub が受け取れる大きさ(百メガ)に近づく。
     # ページを組む側(blog_manager)はこれらを読まないので、束にしても困らない
     "what_follows": 16, "opens_a_sentence": 4, "closes_a_sentence": 4,
+    # 言葉の切れ目の手がかり(2026-12-01、kireme.py)
+    "tsunagi": 1, "kanji_ato": 4, "hiragana_words": 8,
 }  # 記録の名前 → 束の数
 
 # 束に分けても、出会った言葉は一日に四千語ほど増えていて、十年で千六百万語を越える。

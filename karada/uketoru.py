@@ -29,7 +29,10 @@ def absorb(state, text, pattern=WORD_CANDIDATE, only_known=False):
         found = names_in_what_it_saw(text)
         named = {one for one in named if one not in EYES_OWN_WORDS}
     else:
-        found = pattern.findall(text)
+        # 読みながら、言葉の切れ目を見つけていく(kireme.py)。自分の書いたものからは見つけない
+        if not only_known:
+            notice_where_words_break(text)
+        found = words_in(text, known=state.get("learned_words") or ())
 
     # そのページが何の話だったか。繰り返し出てきた言葉は強く残る。
     # 名前として差し出されたものも、絵から受け取ったものも強い
@@ -209,7 +212,7 @@ def translate_on_its_own(state, text):
     if not bridges:
         return []
     low = " ".join(text.lower().split())
-    words = {one.lower() for one in WORD_CANDIDATE.findall(text)}
+    words = {one.lower() for one in words_in(text)}
     found = []
     for foreign, tied in bridges.items():
         japanese, strength = max(tied.items(), key=lambda kv: kv[1])
@@ -301,7 +304,7 @@ def felt_about_the_book(state, url, portion):
     held = (state.get("shiori") or {}).get(url)
     if not held:
         return  # 読み終えた
-    words = set(WORD_CANDIDATE.findall(portion))
+    words = set(words_in(portion))
     known = known_words_in(state, portion)
     this_time = len(known) / len(words) if words else 0
     least, most = BOOK_WANT_RANGE

@@ -53,6 +53,7 @@ import pdf_yomu
 KARADA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "karada")
 KARADA_PARTS = (
     "kimari",
+    "kireme",
     "kioku",
     "ashidori",
     "kariru",

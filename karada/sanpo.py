@@ -83,12 +83,12 @@ def look_around_site(state, entrance, wants_the_past):
         japanese = bool(JAPANESE.search(text))
         if not japanese:
             atama.feel(head, "疲れ", 0.02)  # よその言葉を読むのは、少し骨が折れる
-        if japanese or len(WORD_CANDIDATE.findall(text)) >= FOREIGN_WORDS_ENOUGH:
+        if japanese or len(words_in(text)) >= FOREIGN_WORDS_ENOUGH:
             met_before = MET_FOR_THE_FIRST_TIME[0]
             struck_here |= absorb(state, text) or set()
             fresh.append(MET_FOR_THE_FIRST_TIME[0] - met_before)
             bits.append(understood_in_a_bit(state, text))
-            words_here |= set(WORD_CANDIDATE.findall(text))
+            words_here |= set(words_in(text))
             known_here |= known_words_in(state, text)
             if site_title is None:
                 site_title = title
@@ -240,7 +240,7 @@ def understood_in_a_bit(state, text):
     """読めたページの頭の、同じ長さのところで、言葉のうちどれだけを知っていたか。"""
     bit = text[:UNDERSTANDING_SAMPLE]
     known = known_words_in(state, bit)
-    seen = set(WORD_CANDIDATE.findall(bit)) | known
+    seen = set(words_in(bit)) | known
     return len(known) / len(seen) if seen else 0
 
 
