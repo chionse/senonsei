@@ -60,6 +60,8 @@ def bones_of(text, known=()):
         for kind, token in pieces_in(sentence, known):
             if kind == "old":
                 return []
+            if kind == "hira" and token in TOI_NO_KOTOBA:
+                kind = "name"  # 「どこで」「だれが」の問いの言葉は、名前と同じところに立つ
             if kind == "tsunagi":
                 if last and last[0] == "name":
                     waiting.append((last[1], token))
@@ -204,3 +206,74 @@ def what_goes_with(state, word, unit=None):
         for partner, n in partners.items()
     ]
     return sorted(pairs, key=lambda x: -x[2])
+
+
+# ---- 彼女の言葉を思い出して、問いに答える ----
+#
+# 段階の二(2026-12-01、彼女と決めた):「手紙で、何が来るといいと言ってた？」に「日」と答えられる。
+# 開いたメモと手紙の骨組みを、どこに書いてあったかと一緒に覚えておく(kanojo_no_honegumi)。
+# 覚えるのは、ページで誰でも読めるところだけ。[[ ]] で伏せたところは、この子には届くが、
+# 記憶のファイルは誰でも覗けるので、骨組みにしてしまっておくことはしない。
+#
+# 問いの言葉(何・誰・どこ・いつ)だけは、はじめから知っている。問いかけの形の決まりで、
+# 問いの言葉のところに、骨組みの同じ場所に結ばれていた言葉を答える。
+
+TOI_NO_KOTOBA = ("何", "なに", "なん", "誰", "だれ", "どこ", "いつ", "どれ")
+HER_WORDS_KEPT = 300  # 覚えておく、彼女のメモと手紙の数
+
+
+def is_a_question_word(word):
+    return word in TOI_NO_KOTOBA
+
+
+def answer(state, question):
+    """問いに、覚えた骨組みから答える。返り値は (答え, どこで知ったか)。答えられなければ None。
+
+    まず彼女の言葉から探し、無ければ自分で読んできたものの中から、いちばんよく結ばれてきたものを。"""
+    known = state.get("learned_words") or ()
+    for partner, unit, token in bones_of(question, known):
+        if not is_a_question_word(partner):
+            continue
+        head = head_of(token)
+        for where, bones in (state.get("kanojo_no_honegumi") or {}).items():
+            for said, said_unit, said_token in bones:
+                if said_unit == unit and head_of(said_token) == head and not is_a_question_word(said):
+                    return said, where
+        for said, said_unit, n in what_goes_with(state, token, unit):
+            if not is_a_question_word(said):
+                return said, "読んできたもの"
+    return None
+
+
+def remember_her_bones(state, letters):
+    """彼女のメモと手紙の骨組みを覚えておく。letters は (どこに書いてあったか, 誰でも読める本文) の並び。"""
+    known = state.get("learned_words") or ()
+    said = {}
+    for where, text in letters[-HER_WORDS_KEPT:]:
+        bones = bones_of(text, known)
+        if bones:
+            said[where] = [list(one) for one in bones]
+    if said or "kanojo_no_honegumi" in state:
+        state["kanojo_no_honegumi"] = said
+    return said
+
+
+def recall_what_she_said(state):
+    """彼女の言葉を一つ思い出して、自分に問うてみる。「何が来る？」→「日」。
+
+    返り値は (問い, 答え, どこで知ったか, 合っていたか)。思い出せるものが無ければ None。"""
+    said = state.get("kanojo_no_honegumi") or {}
+    choices = [
+        (where, partner, unit, token)
+        for where, bones in said.items()
+        for partner, unit, token in bones
+        if unit not in (HONEGUMI_DESCRIBES, "の") and not is_a_question_word(partner)
+    ]
+    if not choices:
+        return None
+    where, partner, unit, token = random.choice(choices)
+    question = f"何{unit}{token}"
+    got = answer(state, question)
+    if not got:
+        return question, None, None, False
+    return question, got[0], got[1], got[0] == partner
