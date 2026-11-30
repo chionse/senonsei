@@ -14,7 +14,11 @@
 # 「来る」には「日が」「春が」が来る、ということが分かってくる。
 #
 # 読んだ骨組みは honegumi にしまう。
-#   要の言葉 → {"n": 見た数, "p": {つなぎ: {結ばれた言葉: 数}}}
+#   要の言葉 → {"n": 見た数, "p": {つなぎ: {結ばれた言葉: 数}},
+#              "w": {動きの言葉の書き方: 数}, "e": {文の終わりに来た書き方: 数},
+#              "u": {つなぎ: {そのつなぎと結ばれていた書き方: 数}}}
+# 「見る」と「見える」は同じ「見」になるので、「記事を」には「を」と結ばれていた書き方
+# (「見る」「見た」)に近いものを選ぶ。「記事を見える」にならないように
 # 要の言葉は、動きの言葉なら頭の漢字(「読む」「読んだ」「読んで」は同じ「読」)、
 # 「AのB」なら B。動きの言葉のすぐあとに名前が来た時(「分かる日」)は、
 # 動きの言葉のほうに「→」で、何を説明していたかを残す。
@@ -23,6 +27,7 @@ HONEGUMI_DESCRIBES = "→"  # 動きの言葉が、すぐあとの名前を説�
 HONEGUMI_PARTNERS_KEPT = 12  # 一つの要の言葉の、一つのつなぎについて覚えておく相手の数
 HONEGUMI_TSUNAGI_KEPT = 8  # 一つの要の言葉について覚えておく、つなぎの数
 HONEGUMI_KEPT = 20000  # 要の言葉の数は、これだけまで
+HONEGUMI_FORMS_KEPT = 6  # 一つの動きの言葉について覚えておく書き方の数(「読む」「読んだ」「読んで」)
 TSUNAGI_OF_KEPT = 30000  # どのつなぎで結ばれてきたかを覚えておく言葉の数
 TSUNAGI_OF_UNITS_KEPT = 6  # 一つの言葉について覚えておく、つなぎの数
 
@@ -48,16 +53,22 @@ def head_of(token):
     return stem.group(0) if stem else token
 
 
-def bones_of(text, known=()):
+def bones_of(text, known=(), ends=None):
     """文の骨組み。(結ばれた言葉, つなぎ, 要の言葉) の並び。
 
     「文章を読んでも」→ (文章, を, 読ん)。「本の題」→ (本, の, 題)。
-    「分かる日」→ (分かる, →, 日)。言葉の切れ目がまだ見つかっていないうちは、何も読めない。"""
+    「分かる日」→ (分かる, →, 日)。言葉の切れ目がまだ見つかっていないうちは、何も読めない。
+    ends に並びを渡すと、文の終わりにちょうど来ていた動きの言葉(「来る。」)をそこへ足す。"""
     found = []
-    for sentence in AN_ENDING.split(text):
+    sentences = AN_ENDING.split(text)
+    for at, sentence in enumerate(sentences):
+        pieces = pieces_in(sentence, known)
+        # 終わりの印で閉じていた文だけ。最後のかけらは閉じていない
+        if ends is not None and at < len(sentences) - 1 and pieces and pieces[-1][0] == "okurigana":
+            ends.append(pieces[-1][1])
         waiting = []  # (名前, つなぎ)。次の動きの言葉を待っている
         last = None  # 直前のかけら (種類, かけら)
-        for kind, token in pieces_in(sentence, known):
+        for kind, token in pieces:
             if kind == "old":
                 return []
             if kind == "hira" and token in TOI_NO_KOTOBA:
@@ -88,10 +99,15 @@ def bones_of(text, known=()):
 
 def notice_how_sentences_are_built(state, text):
     """読んだ文の骨組みを数える。何の動きに、どのつなぎで、何が結ばれていたか。"""
-    bones = bones_of(text, state.get("learned_words") or ())
+    ends = []
+    bones = bones_of(text, state.get("learned_words") or (), ends)
     if not bones:
         return []
     record = state.setdefault("honegumi", {})
+    for token in ends:
+        held = record.get(head_of(token))
+        if held is not None:
+            remember_a_form(held, "e", token)
     today = f"{now_in_japan():%Y-%m-%d}"
     for partner, unit, token in bones:
         # 「分かる日」は、動きの言葉のほうを要にする
@@ -108,6 +124,11 @@ def notice_how_sentences_are_built(state, text):
             guess_before_learning(state, today, held, unit, partner, head)
         held["n"] += 1
         if unit not in (HONEGUMI_DESCRIBES, "の"):
+            remember_a_form(held, "w", token)
+            by_unit = held.setdefault("u", {})
+            remember_a_form(by_unit, unit, token, kept=4)
+            if len(by_unit) > HONEGUMI_TSUNAGI_KEPT:
+                by_unit.pop(min((one for one in by_unit if one != unit), key=lambda one: sum(by_unit[one].values())))
             ties = state.setdefault("tsunagi_of", {}).setdefault(partner, {})
             ties[unit] = ties.get(unit, 0) + 1
             if len(ties) > TSUNAGI_OF_UNITS_KEPT:
@@ -134,6 +155,14 @@ def notice_how_sentences_are_built(state, text):
         for head in once[: len(record) - HONEGUMI_KEPT]:
             record.pop(head)
     return bones
+
+
+def remember_a_form(held, which, token, kept=HONEGUMI_FORMS_KEPT):
+    """動きの言葉の書き方を覚えておく。多いものから残す。"""
+    forms = held.setdefault(which, {})
+    forms[token] = forms.get(token, 0) + 1
+    if len(forms) > kept:
+        forms.pop(min((one for one in forms if one != token), key=forms.get))
 
 
 def guess_before_learning(state, today, held, unit, partner, head=None):
@@ -277,3 +306,68 @@ def recall_what_she_said(state):
     if not got:
         return question, None, None, False
     return question, got[0], got[1], got[0] == partner
+
+
+# ---- 骨組みから書く ----
+#
+# 覚えた骨組みで、短くても意味の通る文を書く(2026-12-01、彼女が「勝手に組んでいい」と言った)。
+# 「記事を書く」「日が来る」。どれも読んだ文の中で、本当にその形で結ばれていたもの。
+# 使うのは、覚えた言葉と、自分で見つけたつなぎと、文の終わりに来ているのを見た書き方だけ。
+# 何を書くかは、その日に出会った言葉と、気にかかっていることのほうへ傾ける。
+#
+# どれだけの割合で骨組みから書くかは、書ける骨組みの数で決まる。
+# 知っている形が少ないうちは、ほとんどいつもの口で喋る。
+
+BONES_SPEAK_MOST = 0.5  # 骨組みから書くのは、多くてもこの割合まで
+BONES_SPEAK_FULL = 300  # 書ける骨組みがこれだけあれば、いちばん多く書く
+
+
+def bones_it_can_say(state, todays=()):
+    """書ける骨組み。(重み, 結ばれた言葉, つなぎ, 書き方) の並び。
+
+    結ばれた言葉も書き方も覚えた言葉で、つなぎは自分で見つけたものだけ。"""
+    if not kireme_is_ready():
+        return []
+    known = set(state.get("learned_words") or [])
+    units = kireme_now()["units"]
+    found = []
+    for head, held in (state.get("honegumi") or {}).items():
+        endings = {form: n for form, n in (held.get("e") or {}).items() if form in known}
+        if not endings:
+            continue
+        for unit, partners in held["p"].items():
+            if unit in (HONEGUMI_DESCRIBES, "の") or unit not in units:
+                continue
+            # そのつなぎと結ばれていた書き方と、送りがなの頭が同じ終わり方だけ
+            stem = len(head)
+            heads_seen = {one[stem:stem + 1] for one in ((held.get("u") or {}).get(unit) or {})}
+            fitting = {form: n for form, n in endings.items() if form[stem:stem + 1] in heads_seen}
+            if not fitting:
+                continue
+            form = max(fitting, key=fitting.get)
+            for partner, n in partners.items():
+                if partner not in known or is_a_question_word(partner):
+                    continue
+                # よく見た組み合わせほど選ばれやすいが、同じものばかりにならないよう、数はならして使う
+                weight = math.sqrt(n) * (TODAY_WEIGHS if partner in todays or form in todays else 1)
+                found.append((weight, partner, unit, form))
+    return found
+
+
+def bones_speak_now(state):
+    """今回は骨組みから書くか。書ける骨組みが多いほど、そうしやすい。"""
+    sayable = len(bones_it_can_say(state))
+    return random.random() < BONES_SPEAK_MOST * min(1, sayable / BONES_SPEAK_FULL)
+
+
+def speak_from_bones(state, how_long, toward=None):
+    """覚えた骨組みで、一つの文を書く。返り値は言葉の並び(「記事」「を」「書く」)。書けなければ None。"""
+    todays = words_from_today(state) if toward is None else set(toward)
+    fits = [one for one in bones_it_can_say(state, todays) if len(one[1] + one[2] + one[3]) <= how_long]
+    if not fits:
+        return None
+    weight, partner, unit, form = random.choices(fits, weights=[one[0] for one in fits])[0]
+    said = [partner, unit, form]
+    if len("".join(said)) < how_long:
+        said.append("。")
+    return said
