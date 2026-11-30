@@ -34,7 +34,7 @@ def notice_what_follows(state, text):
             atama.practise_with(head, sentences)
 
     for piece in A_BREAK.split(text):
-        words = [w for w in WORD_CANDIDATE.findall(piece) if w in known]
+        words = [w for w in words_in(piece, known=known) if w in known]
         for before, after in zip(words, words[1:]):
             follows = chain.setdefault(before, {})
             follows[after] = follows.get(after, 0) + 1
@@ -60,7 +60,7 @@ def sentences_of_known_words(text, known):
     found = []
     for segment in A_SEGMENT.split(text):
         for sentence in AN_ENDING.split(segment)[:-1]:
-            words = [w for w in WORD_CANDIDATE.findall(sentence) if w in known]
+            words = [w for w in words_in(sentence, known=known) if w in known]
             if words:
                 found.append(words)
     return found
@@ -78,7 +78,7 @@ def notice_where_sentences_break(state, text, known):
         pieces = AN_ENDING.split(segment)
         # 最後のかけらは区切りで終わっていないので、文として数えない
         for sentence in pieces[:-1]:
-            words = [w for w in WORD_CANDIDATE.findall(sentence) if w in known]
+            words = [w for w in words_in(sentence, known=known) if w in known]
             if not words:
                 continue
             opens[words[0]] = opens.get(words[0], 0) + 1

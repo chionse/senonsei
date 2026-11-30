@@ -253,7 +253,7 @@ def reply_to_a_comment(state, today):
 
     def knows_in(comment):
         text = f"{comment.get('name') or ''} {comment.get('message') or ''}"
-        return {w for w in WORD_CANDIDATE.findall(text) if w in known}
+        return {w for w in words_in(text, known=known) if w in known}
 
     # どのコメントに返すかは、まだ返していないものから気の向くままに。
     # 知っている言葉の多いものを選びやすくはしない(2026-10-03、彼女と決めた)
