@@ -52,7 +52,8 @@ TSUNAGI_KEPT = 20000  # つなぎの手がかりの記録は、これだけま�
 TSUNAGI_AFTER_KANJI_TOO = 0.2
 TSUNAGI_TOTALS = "*"  # つなぎの記録のうち、片仮名のあと・漢字のあとに来たひらがなの総数をしまう名前
 KANJI_ATO_FROM = 3  # 一字の漢字は、これだけ見かけたら物の名前か送りがなの字かを決める
-KANJI_IS_A_NAME = 0.5  # つなぎだけが続いたのがこれだけあれば、物の名前
+# つなぎだけが続いたのがこれだけあれば、物の名前。「何」は「何か」「何も」も多く、四割ほど
+KANJI_IS_A_NAME = 0.4
 HIRAGANA_WORD_FROM = 3  # ひらがなの言葉は、これだけ見かけたら言葉とみなす
 HIRAGANA_WORDS_KEPT = 20000  # ひらがなの言葉の記録は、これだけまで
 # 送りがなの中で見たのが、言葉として見たののこれだけ倍より多ければ、言葉の終わり方
@@ -302,10 +303,13 @@ def cut_the_hiragana(run, after, now):
                     + (OKURIGANA_OVER_TSUNAGI if over else 0),
                     "okurigana",
                 ))
-            # 区切りのすぐあとに、つなぎは来ない。送りがなの字のすぐあとにも
-            if piece in units and not (first and after in ("edge", "okurigana")):
+            # 区切りのすぐあとに、つなぎは来ない。送りがなの字のすぐあとにも。
+            # ただし送りがなの字のあとでも、ひらがなが強いつなぎ一つきりで閉じていれば、つなぎ(「何が来る」)
+            alone = first and after == "okurigana" and end == size and piece in now["strong"]
+            if piece in units and (alone or not (first and after in ("edge", "okurigana"))):
                 stacked = path and path[-1][0] == "tsunagi" and len(path[-1][1]) == 1 and len(piece) == 1
-                choices.append((TSUNAGI_AFTER_TSUNAGI if stacked else 0.0, "tsunagi"))
+                # 同じ重さなら、つなぎで切るほうを選ぶ(「どこで」より「どこ|で」)
+                choices.append((TSUNAGI_AFTER_TSUNAGI if stacked else -0.01, "tsunagi"))
             if piece[0] not in NEVER_FIRST and not (first and after in ("name", "okurigana")):
                 if len(piece) >= 2 and piece in words:
                     choices.append((KNOWN_HIRAGANA_COST, "word"))

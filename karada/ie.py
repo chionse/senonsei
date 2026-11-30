@@ -148,6 +148,27 @@ def letters_at_home(state):
     ]
 
 
+def her_words_anyone_can_read(state):
+    """開いたメモと手紙の、ページで誰でも読めるところ。(どこに書いてあったか, 本文) の並び。
+
+    [[ ]] で伏せたところは外す。骨組みにして記憶にしまうので、誰でも覗ける場所に
+    伏せたところが出てしまわないように。"""
+    found = []
+    for keyword in blog_manager.load_keywords():
+        if keyword.get("unlocked") and keyword.get("content"):
+            text = PAGE_MARKS.sub("", ONLY_FOR_IT.sub("", keyword["content"]))
+            found.append((f"メモ「{keyword.get('word') or ''}」", text))
+    elapsed = elapsed_days(state)
+    for item in blog_manager.load_menu():
+        if item.get("_shut") or not item.get("message"):
+            continue
+        if elapsed >= item.get("unlock_day", 10**9):
+            text = ONLY_FOR_IT.sub("", item["message"])
+            if text.strip() and not NOT_WRITTEN_YET.match(text.strip()):
+                found.append((f"{item['unlock_day']}日目の手紙", text))
+    return found
+
+
 def voices_at_home(state):
     """家に置かれた言葉のうち、もともと誰でも読めるもの(コメントと、彼女の返し)。"""
     voices = []
@@ -214,6 +235,15 @@ def read_what_is_home(state):
             atama.feel(state.get("atama"), "さみしい", -0.2, "家に置かれた言葉を読んだ")
             atama.feel(state.get("atama"), "うれしい", 0.05, "家に置かれた言葉を読んだ")
         look_at_what_is_hung_at_home(state, heard)
+        # 彼女の言葉の骨組みを覚えておき、一つ思い出して自分に問うてみる(honegumi.py)
+        remember_her_bones(state, her_words_anyone_can_read(state))
+        recalled = recall_what_she_said(state)
+        if recalled:
+            question, said, where, right = recalled
+            if said:
+                print(f"彼女の言葉を思い出す: 「{question}？」→「{said}」({where})" + ("" if right else "。少し違ったかもしれない"))
+            else:
+                print(f"彼女の言葉を思い出す: 「{question}？」…思い出せなかった")
     READ_AGAIN_TODAY[0] = False
 
     # 自分が書いたものは、ときどき読み返す。
