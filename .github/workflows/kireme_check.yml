@@ -18,8 +18,3 @@ jobs:
         with:
           python-version: '3.x'
       - run: python kireme_check/run.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kireme-texts
-          path: kireme_out/texts.json
-          retention-days: 1

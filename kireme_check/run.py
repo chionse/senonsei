@@ -38,4 +38,8 @@ print(f"読めたページ {len(texts)} 枚、{sum(map(len, texts))} 字、{time
 os.makedirs("kireme_out", exist_ok=True)
 json.dump(texts, open("kireme_out/texts.json", "w", encoding="utf-8"), ensure_ascii=False)
 
-print('読んだ文を置きました')
+import base64, gzip
+blob = base64.b64encode(gzip.compress(json.dumps(texts, ensure_ascii=False).encode("utf-8"), 9)).decode()
+for at in range(0, len(blob), 60000):
+    print("KIREME-TEXTS " + blob[at:at + 60000])
+print("KIREME-TEXTS-END", len(blob))
