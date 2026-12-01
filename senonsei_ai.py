@@ -14,6 +14,7 @@ Cloudflare Workers AI の無料枠から借りるのは、目(絵を見る)だ�
 それまでに積み上げた経験で思い、書き続ける。
 """
 
+import base64
 import datetime
 import json
 import math
