@@ -118,67 +118,19 @@ def names_in_what_it_saw(text):
     return names
 
 
-# 目ごとの頼まれ方(その目の説明 schema の、受け取るもの)。一度読んだら、この目覚めのあいだ覚えておく。
-#
-# 前の目(llava)は 2026-11-20 に引退した。この子は自分で次の目(moondream)に乗り換えたが、
-# 新しい目は絵を「数の並び」ではなく「字にした絵(base64)」で受け取り、頼む文の名前も
-# prompt ではなく question だった。前と同じ頼み方のまま毎回断られ、十日あまり何も見えていなかった
-# (2026-12-01 に見つけた)。目が替わっても頼み方を合わせられるよう、目の説明を読んで頼む
-EYES_TAKE = {}
-PICTURE_KINDS = (
-    (b"\x89PNG", "image/png"), (b"\xff\xd8", "image/jpeg"), (b"GIF8", "image/gif"), (b"RIFF", "image/webp"),
-)
-
-
-def how_the_eyes_take_it(eyes):
-    """その目が何をどんな形で受け取るか。分からなければ空。"""
-    if eyes not in EYES_TAKE:
-        try:
-            answer = cloudflare(f"models/schema?model={urllib.parse.quote(eyes, safe='@/')}") or {}
-            EYES_TAKE[eyes] = ((answer.get("result") or {}).get("input") or {}).get("properties") or {}
-        except Exception as error:
-            print(f"目の頼まれ方が分かりませんでした({str(error)[:60]})")
-            EYES_TAKE[eyes] = {}
-    return EYES_TAKE[eyes]
-
-
-def asking_the_eyes(eyes, data):
-    """その目への頼み方。絵を字にして渡す目と、数の並びで渡す目がある。"""
-    takes = how_the_eyes_take_it(eyes)
-    if (takes.get("image") or {}).get("type") == "string":
-        kind = next((name for head, name in PICTURE_KINDS if data.startswith(head)), "image/jpeg")
-        image = f"data:{kind};base64," + base64.b64encode(data).decode("ascii")
-    else:
-        image = list(data)
-    body = {"image": image, "max_tokens": 120}
-    body["question" if "question" in takes else "prompt"] = EYES_ARE_ASKED
-    if "task" in takes:
-        body["task"] = "query"
-    # 考えた道すじは要らない。答えだけ。小分けに返されると答えが空になるので、まとめて返してもらう
-    if "reasoning" in takes:
-        body["reasoning"] = False
-    if "stream" in takes:
-        body["stream"] = False
-    return json.dumps(body).encode("utf-8")
-
-
-def what_the_eyes_said(answer):
-    """目の答えから、言ったことを取り出す。目によって入れ物の名前と深さが違う。"""
-    result = (answer or {}).get("result") or {}
-    if isinstance(result.get("result"), dict):
-        result = result["result"]
-    for name in ("description", "answer", "caption", "response"):
-        said = result.get(name)
-        if isinstance(said, str) and said.strip():
-            return said.strip()
-    return None
-
-
 def look_at_a_picture(data, state=None):
     """絵に何が写っているか、目を貸してもらって教わる。
     貸してもらえない時は、何も見えないままでいい。"""
     if not CF_ACCOUNT_ID or not CF_API_TOKEN or resting_now():
         return None
+
+    body = json.dumps(
+        {
+            "image": list(data),
+            "prompt": EYES_ARE_ASKED,
+            "max_tokens": 120,
+        }
+    ).encode("utf-8")
 
     swapped = False
     said_the_same_thing = False
@@ -186,10 +138,10 @@ def look_at_a_picture(data, state=None):
     for attempt in range(len(HOW_LONG_TO_WAIT) + 1):
         eyes = which_model(state, "eyes")
         try:
-            answer = cloudflare(f"run/{eyes}", body=asking_the_eyes(eyes, data))
-            seen = what_the_eyes_said(answer)
-            if state is not None and seen:
+            answer = cloudflare(f"run/{eyes}", body=body)
+            if state is not None:
                 state["saw_on"] = now_in_japan().strftime("%Y-%m-%d")
+            seen = (answer.get("result") or {}).get("description", "").strip() or None
             if going_in_circles(seen):
                 print("同じ言葉を繰り返していたので、もう一度見てもらいます")
                 if said_the_same_thing:
