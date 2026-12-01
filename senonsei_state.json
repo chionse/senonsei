@@ -8027,7 +8027,6 @@
     "http://web.archive.org/web/20230627232525/https://send.microad.jp/w3c/",
     "http://web.archive.org/web/20230627232525/https://www.platform-one.co.jp/data/",
     "http://web.archive.org/web/20230627232525/https://hatenablog.com/oembed?url=https%3A%2F%2Fpolicies.hatena.ne.jp%2Fcookie-policy&format=xml",
-    "http://web.archive.org/web/20230627232525/https://www.logly.co.jp/optout.html",
     "http://web.archive.org/web/20230627232525/https://sentry.io/welcome/",
     "http://web.archive.org/web/20230627232525/http://hatenacorp.jp/",
     "http://web.archive.org/web/20230627232525/https://pubmatic.co.jp/legal/pubmatic-opt-out-jp/",
@@ -11645,7 +11644,11 @@
     "https://vite.dev/guide/",
     "https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint",
     "https://storybook.js.org/blog/storybook-mcp-for-react/",
-    "https://storybook.js.org/"
+    "https://storybook.js.org/",
+    "http://web.archive.org/web/20230721080900/http://form.logly.co.jp/contact.html",
+    "http://web.archive.org/web/20230721080900/https://corp.logly.co.jp/",
+    "http://web.archive.org/web/20230721080900/https://lift.logly.co.jp/",
+    "http://web.archive.org/web/20230721081136/https://corp.logly.co.jp/"
   ],
   "visited": [
     "https://note.com/",
@@ -13022,7 +13025,10 @@
     "https://ics.media/entry/210604/",
     "https://ics.media/en/entry/210708/",
     "https://ics.media/en/entry/260806/",
-    "https://ics.media/en/entry/210628/"
+    "https://ics.media/en/entry/210628/",
+    "http://web.archive.org/web/20230627232525/https://www.logly.co.jp/optout.html",
+    "http://web.archive.org/web/20230721080900*/https://www.logly.co.jp/optout.html",
+    "http://web.archive.org/web/20230721080900/https://www.logly.co.jp/"
   ],
   "notes": [
     "52日目: 12,000名突破！としまえんのプール営業を残してほしい！6年以上、最低100周年まではお願いしたい。｜オンライン署名サイト Voice、北郡信用組合 - Wikipedia、ویکی‌گفتاورد:درباره - ویکی‌گفتاورد、声優・井口裕香、『とあるⅢ』新EDおよび『劇場版ダンまち』主題歌を担当 | マイナビニュース、はてな匿名ダイアリー",
@@ -13054,19 +13060,21 @@
     "78日目: 新福寺 (文京区) - Wikipedia、国立国語研究所、Burbn's Funding Goes Down Smooth. Baseline, Andreessen Back Stealthy Location Startup. | TechCrunch、Welcome to The Academy of Science Fiction Fantasy & Horror Films(むかしのすがた)、国語研数理セミナー #4：学習ダイナミクスへの物理学的アプローチ / NINJAL Mathematical Sciences Seminar #4: Physics-Inspired Approaches to Learning Dynamics - Yokoi Lab @ NINJAL",
     "79日目: Bobbie Overshirt\n – Apparis、STORY [ストーリィ] オフィシャルサイト – 「新しい40代」のためのファッション＆ライフスタイル誌",
     "80日目: LOVEGREEN(ラブグリーン) | 園芸、ガーデニングの情報サイト、festaria（フェスタリア）、あおきさやか公式サイト あおきさやかweb、アストロアーツ、脱衣麻雀が約28年ぶりゲーセンに帰還するアケ版『スーパーリアル麻雀AC』2026年冬稼働へ！「麻雀コンパネ」令和に爆誕、いま平成38年？“届けるため”のクラファンも実施 | Game*Spark - 国内・海外ゲーム情報サイト",
-    "81日目: コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]、Will the end of TPS for Haitians mean a caregiving crisis?、Tailwind CSS入門 - ICS MEDIA"
+    "81日目: コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]、Will the end of TPS for Haitians mean a caregiving crisis?、Tailwind CSS入門 - ICS MEDIA、オプトアウト | LOGLY 広告プラットフォームサービス"
   ],
   "today_walk": {
     "date": "2026-12-01",
     "seen": [
       "コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]",
       "Will the end of TPS for Haitians mean a caregiving crisis?",
-      "Tailwind CSS入門 - ICS MEDIA"
+      "Tailwind CSS入門 - ICS MEDIA",
+      "オプトアウト | LOGLY 広告プラットフォームサービス"
     ],
     "brought": [
       3,
       275,
-      1269
+      1269,
+      11
     ]
   },
   "inner_voice": [
@@ -13534,6 +13542,12 @@
       "since": "2026-11-30",
       "first": "2026-11-30",
       "times": 1
+    },
+    {
+      "what": "オプトアウト",
+      "since": "2026-12-01",
+      "first": "2026-12-01",
+      "times": 1
     }
   ],
   "saw_on": "2026-11-20",
@@ -13622,14 +13636,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "Yahoo!ジオシティーズ: \n    ゲーム",
-    "www.huffingtonpost.com",
-    "www.kindaikagaku.co.jp",
-    "https://accounts.google.com/v3/signin/id",
-    "www.cnbctv18.com",
-    "www.news24.jp"
+    "www.allmovie.com",
+    "www.igr.jp",
+    "www.latimes.com",
+    "hatena-announce.hatenastaff.com",
+    "のらみみ | 2000年代 | TMS作品一覧 | アニメーションの総合プロデュ",
+    "blog.dlib.jp"
   ],
-  "how_many_places_left": 4609,
+  "how_many_places_left": 4612,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -13812,7 +13826,8 @@
     "www.astroarts.co.jp": "「はやぶさ2」が次の探査天体を変更、2028年に世界最高難易度フライバイへ - ",
     "www.gamespark.jp": "『アストラエ・オラティオ』新たな“ギャル”「糸之式七瀬」が公開！生真面目な自称パ",
     "19thnews.org": "ICE is detaining pregnant immigrants. Mo",
-    "ics.media": "How to use the CSS gap property with gri"
+    "ics.media": "How to use the CSS gap property with gri",
+    "www.logly.co.jp": "ログリー株式会社"
   },
   "went_home": {
     "date": "2026-12-01",
@@ -13825,25 +13840,6 @@
   "met_today": {
     "date": "2026-12-01",
     "words": [
-      "2023",
-      "26",
-      "29",
-      "2024",
-      "30",
-      "50",
-      "100",
-      "08",
-      "46",
-      "70",
-      "60",
-      "16",
-      "04",
-      "92",
-      "17",
-      "2010",
-      "500",
-      "01",
-      "41",
       "72",
       "68",
       "55",
@@ -14224,7 +14220,26 @@
       "文章",
       "be",
       "is",
-      ")."
+      ").",
+      "広告",
+      "25",
+      "2013",
+      "21",
+      "org",
+      "00",
+      "ログイン",
+      "場合",
+      "には",
+      "について",
+      "使用",
+      "確認",
+      "ください",
+      "利用",
+      "配信",
+      "ため",
+      "2023",
+      "2024",
+      "36"
     ]
   },
   "wants_to_say": [
@@ -16019,6 +16034,13 @@
       "first": "2026-12-01",
       "times": 1,
       "said": ""
+    },
+    {
+      "what": "オプトアウト",
+      "since": "2026-12-01",
+      "first": "2026-12-01",
+      "times": 1,
+      "said": ""
     }
   ],
   "thinking_about": "このペページ",
@@ -16175,10 +16197,10 @@
       "day": "2026-11-30"
     }
   ],
-  "understood_usually": 0.411303,
+  "understood_usually": 0.420958,
   "its_ways": {
-    "pages_per_site": 9.3,
-    "pull_of_japanese": 1.77,
+    "pages_per_site": 9.2,
+    "pull_of_japanese": 1.78,
     "feeling_keen": 0.36,
     "wish_to_return": 1.9
   },
@@ -16874,7 +16896,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-01 17",
+  "woke_at": "2026-12-01 18",
   "blog_titles": {
     "seen": 85,
     "closed": 2,
@@ -17060,7 +17082,8 @@
     "www.astroarts.co.jp",
     "www.gamespark.jp",
     "19thnews.org",
-    "ics.media"
+    "ics.media",
+    "www.logly.co.jp"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -17808,7 +17831,9 @@
     "CSSでもアクセシビリティに配慮しよう！ モーション軽減・文字サイズ変更・ダークモードの実装方法 - ICS MEDIA",
     "Vite guide - HTML, TypeScript, React, Vue, and Tailwind CSS - ICS MEDIA",
     "Storybook - a frontend tool for UI component development - ICS MEDIA",
-    "How to use the CSS gap property with grid and flex - ICS MEDIA"
+    "How to use the CSS gap property with grid and flex - ICS MEDIA",
+    "オプトアウト | LOGLY 広告プラットフォームサービス",
+    "ログリー株式会社"
   ],
   "translated_lately": [
     "2008 → 2008年",
@@ -17859,11 +17884,11 @@
   ],
   "wakari": {
     "2026-12-01": [
-      173,
+      176,
       0,
       0,
-      665,
-      197
+      671,
+      202
     ]
   }
 }
