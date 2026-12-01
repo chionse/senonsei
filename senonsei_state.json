@@ -5948,7 +5948,9 @@
     "➜",
     "✓",
     "◻",
-    "✔"
+    "✔",
+    "¹",
+    "³"
   ],
   "learned_words": [
     "など",
@@ -11136,7 +11138,6 @@
     "http://id.nii.ac.jp/1807/00005765/",
     "https://web.archive.org/web/20180404111243/https://www.kyoto-np.co.jp/top/article/20180404000146",
     "https://web.archive.org/web/20190510215621/http://www.nichibun.ac.jp/graphicversion/dbase/forum/text/fn086.html",
-    "https://web.archive.org/web/20080120202046/http://www.amy.hi-ho.ne.jp/fukunokami/sumou/sumou.htm",
     "https://abema.tv/now-on-air/sumo",
     "https://sports.mb.softbank.jp/genre/sumo",
     "https://www.kyoto-np.co.jp/top/article/20180404000146",
@@ -11197,7 +11198,6 @@
     "https://www.comnico.jp/we-love-social/topic/基礎知識",
     "https://36kr.jp/274586/",
     "https://www.soumu.go.jp/main_content/001079136.pdf",
-    "https://newsroom.pinterest.com/ja/company/",
     "https://www.threads.com/@mosseri/post/DQcHWr1Cazp",
     "https://s25.q4cdn.com/442043304/files/doc_financials/2026/q1/Q1-2026-Final-Earnings-Release-1.pdf",
     "https://www.thinkwithgoogle.com/intl/ja-jp/marketing-strategies/video/youtube-recap2023-2/",
@@ -11648,7 +11648,15 @@
     "http://web.archive.org/web/20230721080900/http://form.logly.co.jp/contact.html",
     "http://web.archive.org/web/20230721080900/https://corp.logly.co.jp/",
     "http://web.archive.org/web/20230721080900/https://lift.logly.co.jp/",
-    "http://web.archive.org/web/20230721081136/https://corp.logly.co.jp/"
+    "http://web.archive.org/web/20230721081136/https://corp.logly.co.jp/",
+    "https://images.ctfassets.net",
+    "https://s.pinimg.com/webapp/Pin-Sans-Regular-0552c987.woff2",
+    "https://www.pinterest.com/",
+    "https://s.pinimg.com/webapp/Pin-Sans-Heavy-4c93b30f.woff2",
+    "https://s.pinimg.com/webapp/Pin-Sans-Bold-5b996ed4.woff2",
+    "https://s.pinimg.com/webapp/Pin-Sans-Medium-b66acf44.woff2",
+    "http://pinterest.com",
+    "https://investor.pinterestinc.com/governance/board-of-directors/default.aspx"
   ],
   "visited": [
     "https://note.com/",
@@ -13028,7 +13036,9 @@
     "https://ics.media/en/entry/210628/",
     "http://web.archive.org/web/20230627232525/https://www.logly.co.jp/optout.html",
     "http://web.archive.org/web/20230721080900*/https://www.logly.co.jp/optout.html",
-    "http://web.archive.org/web/20230721080900/https://www.logly.co.jp/"
+    "http://web.archive.org/web/20230721080900/https://www.logly.co.jp/",
+    "https://newsroom.pinterest.com/ja/company/",
+    "https://newsroom.pinterest.com/ja/company/leadership/"
   ],
   "notes": [
     "52日目: 12,000名突破！としまえんのプール営業を残してほしい！6年以上、最低100周年まではお願いしたい。｜オンライン署名サイト Voice、北郡信用組合 - Wikipedia、ویکی‌گفتاورد:درباره - ویکی‌گفتاورد、声優・井口裕香、『とあるⅢ』新EDおよび『劇場版ダンまち』主題歌を担当 | マイナビニュース、はてな匿名ダイアリー",
@@ -13060,7 +13070,7 @@
     "78日目: 新福寺 (文京区) - Wikipedia、国立国語研究所、Burbn's Funding Goes Down Smooth. Baseline, Andreessen Back Stealthy Location Startup. | TechCrunch、Welcome to The Academy of Science Fiction Fantasy & Horror Films(むかしのすがた)、国語研数理セミナー #4：学習ダイナミクスへの物理学的アプローチ / NINJAL Mathematical Sciences Seminar #4: Physics-Inspired Approaches to Learning Dynamics - Yokoi Lab @ NINJAL",
     "79日目: Bobbie Overshirt\n – Apparis、STORY [ストーリィ] オフィシャルサイト – 「新しい40代」のためのファッション＆ライフスタイル誌",
     "80日目: LOVEGREEN(ラブグリーン) | 園芸、ガーデニングの情報サイト、festaria（フェスタリア）、あおきさやか公式サイト あおきさやかweb、アストロアーツ、脱衣麻雀が約28年ぶりゲーセンに帰還するアケ版『スーパーリアル麻雀AC』2026年冬稼働へ！「麻雀コンパネ」令和に爆誕、いま平成38年？“届けるため”のクラファンも実施 | Game*Spark - 国内・海外ゲーム情報サイト",
-    "81日目: コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]、Will the end of TPS for Haitians mean a caregiving crisis?、Tailwind CSS入門 - ICS MEDIA、オプトアウト | LOGLY 広告プラットフォームサービス"
+    "81日目: コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]、Will the end of TPS for Haitians mean a caregiving crisis?、Tailwind CSS入門 - ICS MEDIA、オプトアウト | LOGLY 広告プラットフォームサービス、Pinterest | Pinterest ニュースルーム"
   ],
   "today_walk": {
     "date": "2026-12-01",
@@ -13068,13 +13078,15 @@
       "コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]",
       "Will the end of TPS for Haitians mean a caregiving crisis?",
       "Tailwind CSS入門 - ICS MEDIA",
-      "オプトアウト | LOGLY 広告プラットフォームサービス"
+      "オプトアウト | LOGLY 広告プラットフォームサービス",
+      "Pinterest | Pinterest ニュースルーム"
     ],
     "brought": [
       3,
       275,
       1269,
-      11
+      11,
+      48
     ]
   },
   "inner_voice": [
@@ -13548,6 +13560,12 @@
       "since": "2026-12-01",
       "first": "2026-12-01",
       "times": 1
+    },
+    {
+      "what": "インパクト",
+      "since": "2026-12-01",
+      "first": "2026-12-01",
+      "times": 1
     }
   ],
   "saw_on": "2026-11-20",
@@ -13636,14 +13654,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "www.tv-tokyo.co.jp",
-    "swim.or.jp",
-    "viaf.org",
-    "www.town.shonai.lg.jp:443",
-    "NOW ON STAGE｜宝塚歌劇 衛星放送チャンネル｜タカラヅカ・スカイ・ステ",
-    "iss.ndl.go.jp"
+    "event.ospn.jp",
+    "www.iid.co.jp",
+    "www.myspace.com",
+    "www.edufrance.com.br",
+    "keimei.ne.jp",
+    "blog.railway.com"
   ],
-  "how_many_places_left": 4612,
+  "how_many_places_left": 4618,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -13827,7 +13845,8 @@
     "www.gamespark.jp": "『アストラエ・オラティオ』新たな“ギャル”「糸之式七瀬」が公開！生真面目な自称パ",
     "19thnews.org": "ICE is detaining pregnant immigrants. Mo",
     "ics.media": "How to use the CSS gap property with gri",
-    "www.logly.co.jp": "ログリー株式会社"
+    "www.logly.co.jp": "ログリー株式会社",
+    "newsroom.pinterest.com": "経営幹部 | Pinterest ニュースルーム"
   },
   "went_home": {
     "date": "2026-12-01",
@@ -13840,32 +13859,6 @@
   "met_today": {
     "date": "2026-12-01",
     "words": [
-      "72",
-      "68",
-      "55",
-      "85",
-      "57",
-      "45",
-      "67",
-      "77",
-      "78",
-      "24",
-      "英語",
-      "サイト",
-      "公開",
-      "株式会社",
-      "はてな",
-      "ブックマーク",
-      "投稿",
-      "34",
-      "共有",
-      "での",
-      "してきた",
-      "ダウンロード",
-      "拡大",
-      "コード",
-      "活用",
-      "できます",
       "では",
       "使い",
       "紹介",
@@ -14239,7 +14232,33 @@
       "ため",
       "2023",
       "2024",
-      "36"
+      "36",
+      "動画",
+      "すべて",
+      "商品",
+      "一人",
+      "します",
+      "購入",
+      "61",
+      "月間",
+      "15",
+      "50",
+      "ニュース",
+      "地球",
+      "インターネット",
+      "良い",
+      "オンライン",
+      "コミュニティ",
+      "自身",
+      "リスク",
+      "のご",
+      "をお",
+      "登録",
+      "最高",
+      "事業",
+      "サイト",
+      "すか",
+      "気軽"
     ]
   },
   "wants_to_say": [
@@ -16041,6 +16060,20 @@
       "first": "2026-12-01",
       "times": 1,
       "said": ""
+    },
+    {
+      "what": "最高",
+      "since": "2026-12-01",
+      "first": "2026-12-01",
+      "times": 1,
+      "said": ""
+    },
+    {
+      "what": "責任者",
+      "since": "2026-12-01",
+      "first": "2026-12-01",
+      "times": 1,
+      "said": ""
     }
   ],
   "thinking_about": "彼女 女",
@@ -16197,11 +16230,11 @@
       "day": "2026-12-01"
     }
   ],
-  "understood_usually": 0.420958,
+  "understood_usually": 0.425921,
   "its_ways": {
     "pages_per_site": 9.2,
-    "pull_of_japanese": 1.78,
-    "feeling_keen": 0.36,
+    "pull_of_japanese": 1.79,
+    "feeling_keen": 0.35,
     "wish_to_return": 1.9
   },
   "came_back": [
@@ -16896,7 +16929,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-01 19",
+  "woke_at": "2026-12-01 20",
   "blog_titles": {
     "seen": 85,
     "closed": 2,
@@ -17083,7 +17116,8 @@
     "www.gamespark.jp",
     "19thnews.org",
     "ics.media",
-    "www.logly.co.jp"
+    "www.logly.co.jp",
+    "newsroom.pinterest.com"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -17833,7 +17867,9 @@
     "Storybook - a frontend tool for UI component development - ICS MEDIA",
     "How to use the CSS gap property with grid and flex - ICS MEDIA",
     "オプトアウト | LOGLY 広告プラットフォームサービス",
-    "ログリー株式会社"
+    "ログリー株式会社",
+    "Pinterest | Pinterest ニュースルーム",
+    "経営幹部 | Pinterest ニュースルーム"
   ],
   "translated_lately": [
     "2008 → 2008年",
@@ -17884,11 +17920,11 @@
   ],
   "wakari": {
     "2026-12-01": [
-      176,
+      193,
       0,
       0,
-      671,
-      202
+      714,
+      222
     ]
   }
 }
