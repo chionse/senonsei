@@ -22,9 +22,12 @@ st, sc = ask("models/schema?model=" + name)
 print("OUT:", json.dumps((json.loads(sc).get("result") or {}).get("output"), ensure_ascii=False)[:3000])
 picture = open("images/kumo.png", "rb").read()
 uri = "data:image/png;base64," + base64.b64encode(picture).decode()
+url = "https://chionse.github.io/senonsei/images/kumo.png"
 for body in (
-    {"task": "query", "image": uri, "question": s.EYES_ARE_ASKED, "reasoning": False, "max_tokens": 120},
-    {"task": "caption", "image": uri, "caption_length": "short", "max_tokens": 120},
+    {"task": "caption", "image": url},
+    {"task": "query", "image": url, "question": "What do you see in this picture?"},
+    {"task": "query", "image": uri, "question": "What do you see in this picture?", "stream": False},
+    {"image": uri},
 ):
     st, text = ask("run/" + name, body=json.dumps(body).encode("utf-8"))
-    print("\n", body["task"], st, text[:1200])
+    print("\n", {k: (v if k != "image" else v[:40]) for k, v in body.items()}, st, text[:1500])
