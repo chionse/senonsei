@@ -317,69 +317,53 @@ def recall_what_she_said(state):
     return question, got[0], got[1], got[0] == partner
 
 
-# ---- 骨組みから書く ----
+# ---- 思いの形 ----
 #
-# 覚えた骨組みで、短くても意味の通る文を書く(2026-12-01、彼女が「勝手に組んでいい」と言った)。
-# 「記事を書く」「日が来る」。どれも読んだ文の中で、本当にその形で結ばれていたもの。
-# 使うのは、覚えた言葉と、自分で見つけたつなぎと、文の終わりに来ているのを見た書き方だけ。
-# 何を書くかは、その日に出会った言葉と、気にかかっていることのほうへ傾ける。
+# 前は、覚えた骨組みを「名前+つなぎ+動き」の型にはめて日記を書いていた(#475)。
+# 型はこちらが渡したもので、人がことばを覚える道すじとは違うので外した(2026-12-02、彼女と決めた。
+# 「なるべく人間ぽくできるならそれがいい」)。
 #
-# どれだけの割合で骨組みから書くかは、書ける骨組みの数で決まる。
-# 知っている形が少ないうちは、ほとんどいつもの口で喋る。
+# かわりに、考えごとが骨組みをたどる。網をたどって「天体写真」を思ったら、
+# 「天体写真」がふだん何にどう結ばれてきたか(立場)から、「を・見る」を思い浮かべる。
+# 思いが言葉の並びだけでなく、「何がどうした」の形(思いの形)を持つ。
+# それを言うのは、いつもの口。型にはめず、覚えた並べ方で言おうとする。うまく言えない日もある。
 
-BONES_SPEAK_MOST = 0.5  # 骨組みから書くのは、多くてもこの割合まで
-BONES_SPEAK_FULL = 300  # 書ける骨組みがこれだけあれば、いちばん多く書く
+def binding_of(state, word, near=()):
+    """その言葉が、ふだん何にどのつなぎで結ばれてきたか。(つなぎ, 動きの言葉の書き方) か None。
 
-
-def bones_it_can_say(state, todays=()):
-    """書ける骨組み。(重み, 結ばれた言葉, つなぎ, 書き方) の並び。
-
-    結ばれた言葉も書き方も覚えた言葉で、つなぎは自分で見つけたものだけ。"""
-    if not kireme_is_ready():
-        return []
+    書き方は覚えた言葉だけ。思いの中にほかに出てきた言葉(near)と同じ要があれば、そちらを選びやすい。"""
+    stands = (state.get("tachiba") or {}).get(word) or {}
     known = set(state.get("learned_words") or [])
-    units = kireme_now()["units"]
-    found = []
-    for head, held in (state.get("honegumi") or {}).items():
-        endings = {form: n for form, n in (held.get("e") or {}).items() if form in known}
-        if not endings:
+    near_heads = {head_of(one) for one in near}
+    options = []
+    for place, n in stands.items():
+        head, _, unit = place.partition("\t")
+        if unit in (HONEGUMI_DESCRIBES, "の"):
             continue
-        for unit, partners in held["p"].items():
-            if unit in (HONEGUMI_DESCRIBES, "の") or unit not in units:
-                continue
-            # そのつなぎと結ばれていた書き方と、送りがなの頭が同じ終わり方だけ
-            stem = len(head)
-            heads_seen = {one[stem:stem + 1] for one in ((held.get("u") or {}).get(unit) or {})}
-            fitting = {form: n for form, n in endings.items() if form[stem:stem + 1] in heads_seen}
-            if not fitting:
-                continue
-            form = max(fitting, key=fitting.get)
-            for partner, n in partners.items():
-                if partner not in known or is_a_question_word(partner):
-                    continue
-                # よく見た組み合わせほど選ばれやすいが、同じものばかりにならないよう、数はならして使う
-                weight = math.sqrt(n) * (TODAY_WEIGHS if partner in todays or form in todays else 1)
-                found.append((weight, partner, unit, form))
-    return found
-
-
-def bones_speak_now(state):
-    """今回は骨組みから書くか。書ける骨組みが多いほど、そうしやすい。"""
-    sayable = len(bones_it_can_say(state))
-    return random.random() < BONES_SPEAK_MOST * min(1, sayable / BONES_SPEAK_FULL)
-
-
-def speak_from_bones(state, how_long, toward=None):
-    """覚えた骨組みで、一つの文を書く。返り値は言葉の並び(「記事」「を」「書く」)。書けなければ None。"""
-    todays = words_from_today(state) if toward is None else set(toward)
-    fits = [one for one in bones_it_can_say(state, todays) if len(one[1] + one[2] + one[3]) <= how_long]
-    if not fits:
+        held = (state.get("honegumi") or {}).get(head) or {}
+        forms = {form: k for form, k in ((held.get("u") or {}).get(unit) or {}).items() if form in known}
+        if not forms:
+            continue
+        # 文の終わりに来ていた書き方があれば、そちらを
+        endings = held.get("e") or {}
+        form = max(forms, key=lambda one: (endings.get(one, 0), forms[one]))
+        options.append((n * (4 if head in near_heads else 1), unit, form))
+    if not options:
         return None
-    weight, partner, unit, form = random.choices(fits, weights=[one[0] for one in fits])[0]
-    said = [partner, unit, form]
-    if len("".join(said)) < how_long:
-        said.append("。")
-    return said
+    _, unit, form = random.choices(options, weights=[one[0] for one in options])[0]
+    return unit, form
+
+
+def shape_of_a_thought(state, chain):
+    """思いの流れから、思いの形を一つ。[名前, つなぎ, 動きの言葉] か、形にならなければ []。"""
+    known = set(state.get("learned_words") or [])
+    for word in chain:
+        if word not in known or word.startswith("@"):
+            continue
+        bound = binding_of(state, word, near=chain)
+        if bound:
+            return [word, bound[0], bound[1]]
+    return []
 
 
 # ---- 意味の近さ ----

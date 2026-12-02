@@ -181,7 +181,7 @@ def goes_to_sleep(state, now):
     said = ""
     if dreamt:
         toward = atama.words_to_say(head, dreamt, known, day_number(state, now.date()))
-        said = say_what_it_thinks(state, toward)
+        said = say_what_it_thinks(state, toward, intent=shape_of_a_thought(state, dreamt))
         atama.dream_said(head, said)
         print(f"夢: {' → '.join(dreamt)}")
         print(f"夢の中で: {said or '(言葉にならなかった)'}")

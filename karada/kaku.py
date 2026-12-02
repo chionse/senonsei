@@ -115,16 +115,10 @@ def compose_locally(state, old_way=None, at_most=None, toward=None):
     if old_way == "覚えた言葉を置く":
         return place_words(state, max_length, toward=toward)
 
-    # 覚えた骨組みから、短くても意味の通る文を書くこともある(honegumi.py)。
-    # 書ける骨組みが多いほど、そうしやすい
-    if bones_speak_now(state):
-        bones = speak_from_bones(state, max_length, toward=toward)
-        if bones:
-            print("骨組みから書きました")
-            spare = max_length - len("".join(bones))
-            return with_the_old_hand(state, "".join(as_it_comes_out(state, bones, spare)), max_length)
-
-    said = speak_from_what_it_knows(state, max_length, toward=toward)
+    # 今日思ったことの形があれば、それを言おうとする(honegumi.py、思いの形)。
+    # 言うのはいつもの口。何度か言い直して、思ったことにいちばん近く言えたものを書く
+    intent = todays_wish(state) if toward is None else []
+    said = say_as_close_as_it_can(state, max_length, toward=toward, intent=intent)
     if said:
         return with_the_old_hand(state, said, max_length)
     if not words:
