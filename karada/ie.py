@@ -259,6 +259,14 @@ def read_what_is_home(state):
     return heard
 
 
+def will_reply_to(comment):
+    """そのコメントに、いつか返すつもりがあるか。コメントごとに一度だけ決まり、あとで変わらない。
+
+    前は、時間をおきながらも、いつかは全部のコメントに返していた。
+    返すのは、だいたい REPLY_SHARE の割合のコメントだけ(2026-12-02、彼女に言われた)。"""
+    return random.Random(f"{comment['id']}-henji").random() < REPLY_SHARE
+
+
 def reply_to_a_comment(state, today):
     """家でコメントを読んだ日に、気が向いたら一つだけ返す。
 
@@ -276,7 +284,10 @@ def reply_to_a_comment(state, today):
         return None
     if not state.get("learned_words"):
         return None
-    waiting = [one for one in blog_manager.load_comments() if one.get("id") and one["id"] not in replied]
+    waiting = [
+        one for one in blog_manager.load_comments()
+        if one.get("id") and one["id"] not in replied and will_reply_to(one)
+    ]
     if not waiting:
         return None
     known = set(state["learned_words"])
