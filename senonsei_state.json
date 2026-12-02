@@ -11102,7 +11102,6 @@
     "https://polyfill.ryanair.com",
     "http://web.archive.org/web/20200924203840/https://f.msgs.jp/webapp/form/10999_bhq_29/index.do",
     "http://web.archive.org/web/20200924203840/https://kageki.hankyu.co.jp/",
-    "http://web.archive.org/web/20200924203840/https://f.msgs.jp/webapp/form/10999_bhq_28/index.do",
     "http://web.archive.org/web/20200924203840/https://saiyo.tca-pictures.net/",
     "http://web.archive.org/web/20201013124852/https://kageki.hankyu.co.jp/",
     "http://web.archive.org/web/20201013124852/https://f.msgs.jp/webapp/form/10999_bhq_29/index.do",
@@ -11764,7 +11763,8 @@
     "https://www.bing.com/maps?cp=34.693889~135.502222",
     "https://www.navitime.co.jp/maps/poi?lon=135.502222&lat=34.693889",
     "https://www.city.osaka.lg.jp/",
-    "https://mapfan.com/map?c=34.693889,135.502222,12"
+    "https://mapfan.com/map?c=34.693889,135.502222,12",
+    "http://web.archive.org/web/20201101074715/https://www.tca-pictures.net/skystage/qa/"
   ],
   "visited": [
     "https://note.com/",
@@ -13164,7 +13164,9 @@
     "http://web.archive.org/web/20080812004132/http://www.dokuwiki.org/press",
     "http://web.archive.org/web/20080822041039*/http://www.dokuwiki.org/_export/raw/dokuwiki",
     "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%9A%E3%83%BC%E3%82%B8",
-    "https://ja.wikipedia.org/wiki/大阪市"
+    "https://ja.wikipedia.org/wiki/大阪市",
+    "http://web.archive.org/web/20200924203840/https://f.msgs.jp/webapp/form/10999_bhq_28/index.do",
+    "http://web.archive.org/web/20201101074715*/https://f.msgs.jp/webapp/form/10999_bhq_28/index.do"
   ],
   "notes": [
     "53日目: Visual Studio Live Share: リアルタイム コード コラボレーション ツール、ジオシティーズ ジャパン - 日本最大のコミュニティサイト、ローカル女子の遠吠え",
@@ -13196,19 +13198,21 @@
     "79日目: Bobbie Overshirt\n – Apparis、STORY [ストーリィ] オフィシャルサイト – 「新しい40代」のためのファッション＆ライフスタイル誌",
     "80日目: LOVEGREEN(ラブグリーン) | 園芸、ガーデニングの情報サイト、festaria（フェスタリア）、あおきさやか公式サイト あおきさやかweb、アストロアーツ、脱衣麻雀が約28年ぶりゲーセンに帰還するアケ版『スーパーリアル麻雀AC』2026年冬稼働へ！「麻雀コンパネ」令和に爆誕、いま平成38年？“届けるため”のクラファンも実施 | Game*Spark - 国内・海外ゲーム情報サイト",
     "81日目: コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]、Will the end of TPS for Haitians mean a caregiving crisis?、Tailwind CSS入門 - ICS MEDIA、オプトアウト | LOGLY 広告プラットフォームサービス、Pinterest | Pinterest ニュースルーム",
-    "82日目: PCからAndroidを操作できるGUIアプリ「Escrcpy」v3.3.1、既存の全機能が無償に - 窓の杜、dokuwiki    [DokuWiki](むかしのすがた)、Wikipedia"
+    "82日目: PCからAndroidを操作できるGUIアプリ「Escrcpy」v3.3.1、既存の全機能が無償に - 窓の杜、dokuwiki    [DokuWiki](むかしのすがた)、Wikipedia、お問合せ"
   ],
   "today_walk": {
     "date": "2026-12-02",
     "seen": [
       "PCからAndroidを操作できるGUIアプリ「Escrcpy」v3.3.1、既存の全機能が無償に - 窓の杜",
       "dokuwiki    [DokuWiki](むかしのすがた)",
-      "Wikipedia"
+      "Wikipedia",
+      "お問合せ"
     ],
     "brought": [
       500,
       74,
-      794
+      794,
+      16
     ]
   },
   "inner_voice": [
@@ -13782,12 +13786,12 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "www.weblio.jp:443",
-    "hatena.co.jp",
-    "s.animeanime.jp",
-    ".org",
-    "comic-curea.jp",
-    "nhk.qualtrics.com"
+    "news.radiko.jp",
+    "endowment@wikimedia.org",
+    "accounts.weblio.jp",
+    "雑誌 - 無料・試し読みも！honto電子書籍ストア",
+    "のらみみ | 2000年代 | TMS作品一覧 | アニメーションの総合プロデュ",
+    "www.motordays.com"
   ],
   "how_many_places_left": 4699,
   "places_known": {
@@ -13975,7 +13979,8 @@
     "ics.media": "How to use the CSS gap property with gri",
     "www.logly.co.jp": "ログリー株式会社",
     "newsroom.pinterest.com": "経営幹部 | Pinterest ニュースルーム",
-    "www.dokuwiki.org": "Wayback Machine"
+    "www.dokuwiki.org": "Wayback Machine",
+    "f.msgs.jp": "Wayback Machine"
   },
   "went_home": {
     "date": "2026-12-02",
@@ -13988,34 +13993,6 @@
   "met_today": {
     "date": "2026-12-02",
     "words": [
-      "作成",
-      "形式",
-      "プロ",
-      "ブックマーク",
-      "整理",
-      "アイコン",
-      "6",
-      "24",
-      "ほか",
-      "16",
-      "14",
-      "28",
-      "15",
-      "31",
-      "20",
-      "22",
-      "17",
-      "26",
-      "25",
-      "コラム",
-      "はてな",
-      "面白",
-      "かった",
-      "をご",
-      "紹介",
-      "93",
-      "27",
-      "です",
       "選択",
       "全国",
       "多い",
@@ -14387,7 +14364,35 @@
       "があり",
       "じゃない",
       "1",
-      "サイト"
+      "サイト",
+      "2022",
+      "2020",
+      "2021",
+      "org",
+      "9",
+      "質問",
+      "問い",
+      "メール",
+      "連絡",
+      "希望",
+      "キャリア",
+      "設定",
+      "がある",
+      "および",
+      "変更",
+      "利用",
+      "登録",
+      "タイトル",
+      "種類",
+      "掲載",
+      "なく",
+      "します",
+      "写真",
+      "for",
+      "14",
+      "3",
+      "5",
+      "11"
     ]
   },
   "wants_to_say": [
@@ -16210,6 +16215,20 @@
       "first": "2026-12-02",
       "times": 1,
       "said": ""
+    },
+    {
+      "what": "メール",
+      "since": "2026-12-02",
+      "first": "2026-12-02",
+      "times": 1,
+      "said": ""
+    },
+    {
+      "what": "設定解除",
+      "since": "2026-12-02",
+      "first": "2026-12-02",
+      "times": 1,
+      "said": ""
     }
   ],
   "thinking_about": "ページ",
@@ -16366,10 +16385,10 @@
       "day": "2026-12-01"
     }
   ],
-  "understood_usually": 0.447961,
+  "understood_usually": 0.448794,
   "its_ways": {
     "pages_per_site": 9.2,
-    "pull_of_japanese": 1.8,
+    "pull_of_japanese": 1.81,
     "feeling_keen": 0.35,
     "wish_to_return": 2.0
   },
@@ -17065,7 +17084,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-02 15",
+  "woke_at": "2026-12-02 16",
   "blog_titles": {
     "seen": 90,
     "closed": 2,
@@ -17258,7 +17277,8 @@
     "ics.media",
     "www.logly.co.jp",
     "newsroom.pinterest.com",
-    "www.dokuwiki.org"
+    "www.dokuwiki.org",
+    "f.msgs.jp"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -18022,7 +18042,8 @@
     "dokuwiki    [DokuWiki](むかしのすがた)",
     "dokuwiki",
     "press    [DokuWiki]",
-    "大阪市 - Wikipedia"
+    "大阪市 - Wikipedia",
+    "お問合せ"
   ],
   "translated_lately": [
     "2008 → 2008年",
@@ -18084,11 +18105,11 @@
       222
     ],
     "2026-12-02": [
-      338,
-      142,
-      143,
-      903,
-      345
+      359,
+      163,
+      164,
+      931,
+      367
     ]
   },
   "kanojo_no_honegumi": {
