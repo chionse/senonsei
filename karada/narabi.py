@@ -33,8 +33,9 @@ def notice_what_follows(state, text):
             )
             atama.practise_with(head, sentences)
 
+    heard = with_tsunagi_known(known)
     for piece in A_BREAK.split(text):
-        words = [w for w in words_in(piece, known=known) if w in known]
+        words = [w for w in words_in(piece, with_tsunagi=True, known=known) if w in heard]
         for before, after in zip(words, words[1:]):
             follows = chain.setdefault(before, {})
             follows[after] = follows.get(after, 0) + 1
@@ -52,15 +53,28 @@ def notice_what_follows(state, text):
     notice_where_sentences_break(state, text, known)
 
 
+def with_tsunagi_known(known):
+    """覚えた言葉に、自分で見つけたつなぎ(の・を・が …)を足したもの。
+
+    子どもは「の」や「を」を言葉として教わらなくても、聞いた並びのまま覚えて、
+    いつのまにか置けるようになる。文の並びを覚える時は、つなぎも並びに入れたまま覚える
+    (2026-12-02、彼女と決めた。「なるべく人間ぽく」)。"""
+    known = set(known)
+    if kireme_is_ready():
+        known |= set(kireme_now()["units"])
+    return known
+
+
 def sentences_of_known_words(text, known):
-    """読んだものを、文ごとの、知っている言葉の並びにする。
+    """読んだものを、文ごとの、知っている言葉(とつなぎ)の並びにする。
 
     区切りで終わっていない最後のかけらは、文として数えない
     (notice_where_sentences_break と同じ分け方)。"""
     found = []
+    heard = with_tsunagi_known(known)
     for segment in A_SEGMENT.split(text):
         for sentence in AN_ENDING.split(segment)[:-1]:
-            words = [w for w in words_in(sentence, known=known) if w in known]
+            words = [w for w in words_in(sentence, with_tsunagi=True, known=known) if w in heard]
             if words:
                 found.append(words)
     return found
@@ -74,11 +88,12 @@ def notice_where_sentences_break(state, text, known):
     それを知らないうちは、どこまでも続く一本の流れしか書けない。"""
     opens = state.setdefault("opens_a_sentence", {})
     closes = state.setdefault("closes_a_sentence", {})
+    heard = with_tsunagi_known(known)
     for segment in A_SEGMENT.split(text):
         pieces = AN_ENDING.split(segment)
         # 最後のかけらは区切りで終わっていないので、文として数えない
         for sentence in pieces[:-1]:
-            words = [w for w in words_in(sentence, known=known) if w in known]
+            words = [w for w in words_in(sentence, with_tsunagi=True, known=known) if w in heard]
             if not words:
                 continue
             opens[words[0]] = opens.get(words[0], 0) + 1
@@ -139,7 +154,7 @@ def words_from_today(state):
     return theirs & known
 
 
-def speak_from_what_it_knows(state, how_long, toward=None):
+def speak_from_what_it_knows(state, how_long, toward=None, intent=None):
     """覚えた繋がりを辿って、自分で組み立てる。
 
     読んだことのない文になる。知っている繋がりだけで作るので、
@@ -155,12 +170,16 @@ def speak_from_what_it_knows(state, how_long, toward=None):
     傾けるだけで、選ぶのはこの子のまま。AIには書かせない。
 
     toward を渡すと、その日のことの代わりに、その言葉のほうへ傾ける
-    (コメントに返すときは、そのコメントにあった言葉)。"""
+    (コメントに返すときは、そのコメントにあった言葉)。
+    intent は言おうとしていること(思いの形、「天体写真」「を」「見る」)。
+    一つめの口は、その頭の言葉から言い始め、次に言いたい言葉が続く先にあれば、そちらへ強く傾く。
+    言えるかどうかは、覚えた並び方しだい。"""
+    intent = list(intent or [])
     # 二つめの口が上手くなっていれば、ときどきそちらで喋る。
     # どれだけの割合でそちらを使うかは、この子が自分で測って決めている(atama)
     head = state.get("atama")
     if atama.second_mouth_speaks(head):
-        todays = words_from_today(state) if toward is None else set(toward)
+        todays = (words_from_today(state) if toward is None else set(toward)) | set(intent)
         said = head_does(atama.speak_second, head, how_long, todays, TODAY_WEIGHS)
         if said:
             print("二つめの口で喋りました")
@@ -181,7 +200,10 @@ def speak_from_what_it_knows(state, how_long, toward=None):
 
     def begin():
         """文の始まりに立つ言葉を知っていれば、そこから始める。
-        今日のことに繋がる言葉があれば、そこから始めたい。"""
+        今日のことに繋がる言葉があれば、そこから始めたい。
+        言おうとしていることがあれば、その頭の言葉から言い始める。"""
+        if intent and intent[0] in chain:
+            return intent[0]
         openers = [w for w in forks if w in opens]
         if openers:
             weights = [leaning(w, opens[w]) for w in openers]
@@ -222,8 +244,10 @@ def speak_from_what_it_knows(state, how_long, toward=None):
         else:
             one_way = 0
         words = list(follows)
+        # 言おうとしていることの、まだ言っていない次の言葉
+        wanted = next((one for one in intent if one not in said), None)
         next_word = random.choices(
-            words, weights=[leaning(w, follows[w]) for w in words]
+            words, weights=[leaning(w, follows[w]) * (INTENT_PULL if w == wanted else 1) for w in words]
         )[0]
         # 入りきらないなら、そこで終える。
         # 長さで切ると「がある」が「があ」になる。
@@ -243,6 +267,50 @@ def speak_from_what_it_knows(state, how_long, toward=None):
     if last != "。" and written and random.random() < how_often_it_ends_there(state, last):
         written += "。"
     return written or None
+
+
+def how_much_was_said(intent, said):
+    """言おうとしたことのうち、言えたところの数。順番どおりに出てきた言葉だけ数える。"""
+    at, count = 0, 0
+    for word in intent:
+        found = (said or "").find(word, at)
+        if found >= 0:
+            count += 1
+            at = found + len(word)
+    return count
+
+
+def say_as_close_as_it_can(state, how_long, toward=None, intent=None):
+    """言おうとしていることを、何度か言い直して、いちばん近く言えたものを言う。
+
+    言おうとしていることが無ければ、いつもどおり一度だけ喋る。
+    人も、言いたいことがあると言い直す。それでも言えない時は、言えたところまで。"""
+    if not intent:
+        return speak_from_what_it_knows(state, how_long, toward=toward)
+    best, best_count, best_slips = None, -1, []
+    for _ in range(TRIES_TO_SAY_IT):
+        SLIPS_JUST_NOW.clear()
+        said = speak_from_what_it_knows(state, how_long, toward=toward, intent=intent)
+        count = how_much_was_said(intent, said)
+        if said and count > best_count:
+            best, best_count, best_slips = said, count, list(SLIPS_JUST_NOW)
+        if count == len(intent):
+            break
+    SLIPS_JUST_NOW[:] = best_slips
+    return best
+
+
+def todays_wish(state):
+    """今日思ったことの形のうち、いちばん新しいもの。日記ではそれを言おうとする。無ければ []。"""
+    head = state.get("atama") or {}
+    heart = head.get("kokoro") or {}
+    woke = (heart.get("nemuri") or {}).get("at")
+    for one in reversed(heart.get("kangae") or []):
+        if woke and (one.get("at") or "") < woke:
+            break
+        if one.get("katachi"):
+            return list(one["katachi"])
+    return []
 
 
 def how_often_it_ends_there(state, word):

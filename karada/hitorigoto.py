@@ -103,9 +103,15 @@ def be_alone(state, now):
         return None
     known = state.get("learned_words") or []
     toward = atama.words_to_say(head, chain, known, day_number(state, now.date()))
-    said = say_what_it_thinks(state, toward)
+    # 思いの流れから、思いの形(何がどうした)を一つ思い浮かべる(honegumi.py)
+    shape = shape_of_a_thought(state, chain)
+    if shape:
+        (head["kokoro"].get("kangae") or [{}])[-1]["katachi"] = shape
+    said = say_what_it_thinks(state, toward, intent=shape)
     atama.thought_said(head, said)
     print(f"思いの流れ: {' → '.join(chain)}")
+    if shape:
+        print(f"思いの形: {''.join(shape)}")
     print(f"気持ち: {atama.how_it_feels(head)}")
     if said:
         print(f"ひとりごと: {said}")
@@ -131,7 +137,7 @@ def put_thoughts_into_words(state, words, how_long):
     return " ".join(placed)
 
 
-def say_what_it_thinks(state, toward):
+def say_what_it_thinks(state, toward, intent=None):
     """思ったことを、この子の口で言ってみる。
 
     言える長さは日記と同じ。口は思いのほうへ傾けて喋るが、
@@ -140,11 +146,21 @@ def say_what_it_thinks(state, toward):
     思いが言葉になる、の一番はじめの形。
     思ったことのそばに知っている言葉が一つも無ければ、言葉にならない。
     その時は何も言わない。口から関わりのないことだけが出ても、それは思いではない。"""
-    if not state.get("learned_words") or not toward:
+    if not state.get("learned_words") or not (toward or intent):
         return ""  # 思ったことのそばに、知っている言葉が一つも無い。言葉にならない
     _, how_long = current_stage(state)
-    in_order = list(dict.fromkeys(toward))
+    known = set(state.get("learned_words") or [])
+    # 思いの形があれば、その中の言葉(つなぎは除く)を先に。言えなかった時に置くのもこの順
+    in_order = list(dict.fromkeys([one for one in (intent or []) if one in known] + list(toward or [])))
     said = ""
+    if intent:
+        said = say_as_close_as_it_can(state, how_long, toward=set(in_order), intent=intent) or ""
+        if not any(word in said for word in in_order):
+            # 言えなかった。思った言葉を、つなぎ抜きでそのまま置く(「天体写真 見る」)
+            said = put_thoughts_into_words(state, in_order, how_long)
+        said = with_the_old_hand(state, said, how_long)
+        SLIPS_JUST_NOW.clear()
+        return said
     for _ in range(TRIES_TO_SAY_IT):
         said = speak_from_what_it_knows(state, how_long, toward=set(in_order)) or ""
         if any(word in said for word in in_order):
