@@ -13449,7 +13449,6 @@
     ]
   },
   "inner_voice": [
-    "11-28 09時: 見る",
     "11-28 10時: ーペジページ",
     "11-28 12時: 非表示",
     "11-28 14時: 異異なる",
@@ -13508,7 +13507,8 @@
     "12-03 15時: 目 異導なる",
     "12-03 17時: 彼女気 目",
     "12-03 18時: 目 異なる",
-    "12-03 19時: 非表示"
+    "12-03 19時: 非表示",
+    "12-03 20時: 非表示"
   ],
   "thought_on": "2026-10-08",
   "on_its_mind": [
@@ -14026,11 +14026,11 @@
   ],
   "where_it_will_go": [
     "新商品ニュース記事一覧：時事ドットコム",
-    "www.timesonline.co.uk",
-    "newsdig.tbs.co.jp",
-    "donate.citizen.org",
-    "www.city.higashine.yamagata.jp:443",
-    "www.ikaros-academy.jp"
+    "jppi.org.il",
+    "note-itoen.itoen.jp",
+    "haitiantimes.com",
+    "www.kinenote.com",
+    "jigsaw.w3.org"
   ],
   "how_many_places_left": 4855,
   "places_known": {
@@ -17355,7 +17355,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-03 19",
+  "woke_at": "2026-12-03 20",
   "blog_titles": {
     "seen": 90,
     "closed": 2,
@@ -18414,11 +18414,11 @@
       582
     ],
     "2026-12-03": [
-      424,
-      226,
-      230,
-      992,
-      395
+      440,
+      242,
+      246,
+      1008,
+      411
     ]
   },
   "kanojo_no_honegumi": {
