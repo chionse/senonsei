@@ -5975,7 +5975,8 @@
     "饂",
     "飩",
     "曝",
-    "灸"
+    "灸",
+    "⇧"
   ],
   "learned_words": [
     "など",
@@ -11689,7 +11690,6 @@
     "https://prettier.io/",
     "https://www.npmjs.com/package/eslint-plugin-oxlint",
     "https://www.npmjs.com/package/eslint-plugin-react",
-    "https://nextjs.org/docs/app/api-reference/config/eslint",
     "https://eslint.org/docs/latest/use/getting-started",
     "https://typescript-eslint.io/",
     "https://eslint.org/blog/2023/10/deprecating-formatting-rules/",
@@ -11913,7 +11913,54 @@
     "http://web.archive.org/web/20241208194020/https://doc.rust-lang.org/rust-by-example/",
     "http://web.archive.org/web/20241208194020/https://doc.rust-lang.org/std/",
     "http://web.archive.org/web/20241208194020/https://doc.rust-lang.org/cargo/guide/",
-    "http://web.archive.org/web/20241208194020/https://doc.rust-lang.org/book/"
+    "http://web.archive.org/web/20241208194020/https://doc.rust-lang.org/book/",
+    "https://vercel.com/solutions/nextjs?utm_source=next-site&utm_medium=footer&utm_campaign=docs_app_api-reference_config_eslint",
+    "https://typescript-eslint.io/linting/configs",
+    "https://vercel.com/products/previews?utm_source=next-site&utm_medium=footer&utm_campaign=docs_app_api-reference_config_eslint",
+    "https://svelte.dev/",
+    "https://chat-sdk.dev/",
+    "https://nitro.build/",
+    "https://vercel.com/about?utm_source=next-site&utm_medium=footer&utm_campaign=docs_app_api-reference_config_eslint",
+    "https://deepsec.sh/",
+    "https://swr.vercel.app/",
+    "https://eslint.org/docs/user-guide/integrations",
+    "https://vercel.com/oss",
+    "https://vercel.com/analytics?utm_source=next-site&utm_medium=footer&utm_campaign=docs_app_api-reference_config_eslint",
+    "https://vercel.com/new",
+    "https://community.vercel.com",
+    "https://turborepo.dev/",
+    "https://flags-sdk.dev/",
+    "https://vercel.com/templates/next.js/nextjs-commerce?utm_source=next-site&utm_medium=footer&utm_campaign=docs_app_api-reference_config_eslint",
+    "https://web.dev/vitals/",
+    "https://vercel.com/oss?utm_source=next-site&utm_medium=footer&utm_campaign=docs_app_api-reference_config_eslint",
+    "https://nuxt.com/",
+    "https://ai-sdk.dev/",
+    "https://justbash.dev/",
+    "https://workflow-sdk.dev/",
+    "https://ui.shadcn.com/",
+    "https://eve.dev/",
+    "https://opensource.guide/how-to-contribute/",
+    "https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode",
+    "https://transform.tools/typescript-to-javascript",
+    "https://mdxjs.com/",
+    "https://www.figma.com/",
+    "https://eslint.org/docs/latest/rules/sort-imports",
+    "https://tailwindcss.com/",
+    "https://react.dev/reference/react-dom/components/link",
+    "https://react.dev/reference/react/cache",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+    "https://tanstack.com/query/latest",
+    "https://react.dev/reference/react/Suspense",
+    "https://react.dev/learn/react-developer-tools",
+    "https://react.dev/reference/react/use",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+    "https://preview.nextjs.org",
+    "https://code.visualstudio.com/updates/v1_88",
+    "https://eslint.org/docs/latest/use/configure/configuration-files",
+    "https://react.dev/blog/2023/05/03/react-canaries",
+    "https://react.dev/reference/rsc/server-functions",
+    "https://rspack.rs/blog/rspack-next-partner",
+    "https://rspack.rs/guide/tech/next"
   ],
   "visited": [
     "https://note.com/",
@@ -13339,7 +13386,16 @@
     "https://ja.wikipedia.org/wiki/福岡天神医療リハビリ専門学校",
     "https://docs.rs/harper-core/latest/harper_core/",
     "http://web.archive.org/web/20241208194020/https://docs.rs/-/static/opensearch.xml",
-    "http://web.archive.org/web/20241208194020/https://docs.rs/hashbrown/^0.15.0"
+    "http://web.archive.org/web/20241208194020/https://docs.rs/hashbrown/^0.15.0",
+    "https://nextjs.org/docs/app/api-reference/config/eslint",
+    "https://nextjs.org/docs/messages/no-css-tags",
+    "https://nextjs.org/docs/community/contribution-guide",
+    "https://nextjs.org/docs/app/getting-started/css",
+    "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "https://nextjs.org/docs/app/getting-started/installation",
+    "https://nextjs.org/docs/app/glossary",
+    "https://nextjs.org/docs/messages/no-title-in-document-head",
+    "https://nextjs.org/docs/community/rspack"
   ],
   "notes": [
     "54日目: 興味 - Wikipedia、•  Companies with worst customer service U.S. 2020 | Statista、「日清のどん兵衛 芋煮うどん」(7月24日発売) | ニュースリリース | 日清食品グループ、STORY [ストーリィ] オフィシャルサイト – 「新しい40代」のためのファッション＆ライフスタイル誌",
@@ -13371,17 +13427,19 @@
     "80日目: LOVEGREEN(ラブグリーン) | 園芸、ガーデニングの情報サイト、festaria（フェスタリア）、あおきさやか公式サイト あおきさやかweb、アストロアーツ、脱衣麻雀が約28年ぶりゲーセンに帰還するアケ版『スーパーリアル麻雀AC』2026年冬稼働へ！「麻雀コンパネ」令和に爆誕、いま平成38年？“届けるため”のクラファンも実施 | Game*Spark - 国内・海外ゲーム情報サイト",
     "81日目: コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]、Will the end of TPS for Haitians mean a caregiving crisis?、Tailwind CSS入門 - ICS MEDIA、オプトアウト | LOGLY 広告プラットフォームサービス、Pinterest | Pinterest ニュースルーム",
     "82日目: PCからAndroidを操作できるGUIアプリ「Escrcpy」v3.3.1、既存の全機能が無償に - 窓の杜、dokuwiki    [DokuWiki](むかしのすがた)、Wikipedia、お問合せ、JVNVU#91023667: LIFF SDKにおけるクロスサイトスクリプティングの脆弱性",
-    "83日目: むろずみこども園 - Wikipedia、harper_core - Rust(むかしのすがた)"
+    "83日目: むろずみこども園 - Wikipedia、harper_core - Rust(むかしのすがた)、ESLint Plugin"
   ],
   "today_walk": {
     "date": "2026-12-03",
     "seen": [
       "むろずみこども園 - Wikipedia",
-      "harper_core - Rust(むかしのすがた)"
+      "harper_core - Rust(むかしのすがた)",
+      "ESLint Plugin"
     ],
     "brought": [
       2414,
-      53
+      53,
+      509
     ]
   },
   "inner_voice": [
@@ -13961,14 +14019,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "www.egroups.co.jp",
-    "長塚節 長塚節歌集　上",
-    "tr.affiliate-sp.docomo.ne.jp",
-    "www.vap.co.jp",
-    "www.shinwasokutei.co.jp",
-    "dailyportalz.jp"
+    "Definition/Ca - Definition of Free Cultu",
+    "www.hmv.co.jp",
+    "新商品ニュース記事一覧：時事ドットコム",
+    "githubuniverse.com",
+    "ideas.ted.com",
+    "preview.nextjs.org"
   ],
-  "how_many_places_left": 4807,
+  "how_many_places_left": 4853,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -14157,7 +14215,8 @@
     "www.dokuwiki.org": "Wayback Machine",
     "f.msgs.jp": "Wayback Machine",
     "jvn.jp": "Japan Vulnerability Notes / 脆弱性レポートの読み方",
-    "docs.rs": "http://web.archive.org/web/2024120208530"
+    "docs.rs": "http://web.archive.org/web/2024120208530",
+    "nextjs.org": "Rspack Integration"
   },
   "went_home": {
     "date": "2026-12-03",
@@ -14170,20 +14229,6 @@
   "met_today": {
     "date": "2026-12-03",
     "words": [
-      "音楽",
-      "評価",
-      "アーカイブ",
-      "しました",
-      "2018",
-      "決定",
-      "限定",
-      "公式",
-      "昭和",
-      "すべて",
-      "最終更新",
-      "04",
-      "追加",
-      "免責事項",
       "大学",
       "スキップ",
       "います",
@@ -14569,7 +14614,21 @@
       "02",
       "...",
       "00",
-      "25"
+      "25",
+      "16",
+      "19",
+      "22",
+      "24",
+      "),",
+      "01",
+      "03",
+      "=\"",
+      "18",
+      "60",
+      "23",
+      "100",
+      "29",
+      ".,"
     ]
   },
   "wants_to_say": [
@@ -16220,9 +16279,9 @@
     },
     {
       "what": "/_",
-      "since": "2026-11-26",
+      "since": "2026-12-03",
       "first": "2026-11-26",
-      "times": 1,
+      "times": 2,
       "said": ""
     },
     {
@@ -16427,6 +16486,13 @@
       "first": "2026-12-03",
       "times": 1,
       "said": ""
+    },
+    {
+      "what": "/>",
+      "since": "2026-12-03",
+      "first": "2026-12-03",
+      "times": 1,
+      "said": ""
     }
   ],
   "thinking_about": "自由 だけど",
@@ -16585,10 +16651,10 @@
       "day": "2026-12-01"
     }
   ],
-  "understood_usually": 0.4996,
+  "understood_usually": 0.460535,
   "its_ways": {
-    "pages_per_site": 9.0,
-    "pull_of_japanese": 1.84,
+    "pages_per_site": 8.9,
+    "pull_of_japanese": 1.85,
     "feeling_keen": 0.36,
     "wish_to_return": 1.9
   },
@@ -17284,7 +17350,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-03 13",
+  "woke_at": "2026-12-03 14",
   "blog_titles": {
     "seen": 90,
     "closed": 2,
@@ -17480,7 +17546,8 @@
     "www.dokuwiki.org",
     "f.msgs.jp",
     "jvn.jp",
-    "docs.rs"
+    "docs.rs",
+    "nextjs.org"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -18263,7 +18330,16 @@
     "「広島デジタル専門学校」を作成中 - Wikipedia",
     "福岡天神医療リハビリ専門学校 - Wikipedia",
     "harper_core - Rust(むかしのすがた)",
-    "http://web.archive.org/web/20241202085304/https://docs.rs/-/static/opensearch.xml"
+    "http://web.archive.org/web/20241202085304/https://docs.rs/-/static/opensearch.xml",
+    "ESLint Plugin",
+    "No CSS Tags | Next.js",
+    "Docs Contribution Guide",
+    "CSS",
+    "Fetching Data",
+    "Installation",
+    "Next.js Glossary",
+    "No Title in Document Head | Next.js",
+    "Rspack Integration"
   ],
   "translated_lately": [
     "2008 → 2008年",
@@ -18332,11 +18408,11 @@
       582
     ],
     "2026-12-03": [
-      328,
-      130,
-      134,
-      896,
-      299
+      344,
+      146,
+      150,
+      912,
+      315
     ]
   },
   "kanojo_no_honegumi": {
