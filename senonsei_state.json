@@ -13909,9 +13909,9 @@
     },
     {
       "what": "だれかが来た",
-      "since": "2026-12-04",
+      "since": "2026-12-05",
       "first": "2026-10-08",
-      "times": 68
+      "times": 69
     },
     {
       "what": "求める",
@@ -14348,12 +14348,12 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "software.newsforge.com",
-    "ideas.ted.com",
-    "www.artic.edu",
-    "金曜ロードショー",
-    "nwknews.jp",
-    "Yahoo!ジオシティーズ: \n    ゲーム"
+    "tsuhon.jp",
+    "www.saishunkan.co.jp",
+    "bandai-hobby.net",
+    "www.uxtv.jp",
+    "www.imdb.com",
+    "azure.microsoft.com"
   ],
   "how_many_places_left": 4949,
   "places_known": {
@@ -14557,7 +14557,7 @@
   },
   "visitors": {
     "comments": 8,
-    "likes": 104
+    "likes": 105
   },
   "met_today": {
     "date": "2026-12-05",
@@ -17726,7 +17726,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-05 17",
+  "woke_at": "2026-12-05 18",
   "blog_titles": {
     "seen": 56,
     "closed": 1,
