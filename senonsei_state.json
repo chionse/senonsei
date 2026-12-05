@@ -13768,7 +13768,6 @@
     ]
   },
   "inner_voice": [
-    "11-30 12時: 力魅",
     "11-30 14時: 魅力",
     "11-30 18時: 非表",
     "11-30 20時: アニメフ 人",
@@ -13827,7 +13826,8 @@
     "12-05 17時: 男 探す",
     "12-05 20時: 部 自由",
     "12-05 21時: 目やをした。",
-    "12-05 22時: 目やのとがの。"
+    "12-05 22時: 目やのとがの。",
+    "12-06 03時: 18時に書くつもりだったけれど、17時に書くことにした。"
   ],
   "thought_on": "2026-10-08",
   "on_its_mind": [
@@ -14368,12 +14368,12 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "igr.jp",
-    "stmgt.web.nhk",
-    "airline.ikaros.jp",
-    "accounts.weblio.jp",
-    "ジオシティーズ ジャパン - 日本最大のコミュニティサイト",
-    "ja.wikiversity.org"
+    "ディープライブラリープロジェクト",
+    "line.naver.jp",
+    "laco.st",
+    "k.nhk.jp",
+    "www.nhk-cs.jp",
+    "mixi.co.jp"
   ],
   "how_many_places_left": 4950,
   "places_known": {
@@ -16914,8 +16914,8 @@
   "today_plan": {
     "date": "2026-12-06",
     "resting": false,
-    "hour": 18,
-    "minute": 52
+    "hour": 17,
+    "minute": 1
   },
   "restlessness": {
     "date": "2026-12-06",
@@ -17761,7 +17761,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-06 02",
+  "woke_at": "2026-12-06 03",
   "blog_titles": {
     "seen": 57,
     "closed": 1,
