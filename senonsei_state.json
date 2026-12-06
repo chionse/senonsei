@@ -8451,7 +8451,6 @@
     "http://web.archive.org/web/20220707034351/https://web-assets.zendesk.com/",
     "http://web.archive.org/web/20220707034351/https://cookiepedia.co.uk/cookies/_uetvid",
     "http://web.archive.org/web/20220707034351/https://cookiepedia.co.uk/host/hubspot.net",
-    "http://web.archive.org/web/20220707034351/https://cookiepedia.co.uk/cookies/flight",
     "http://web.archive.org/web/20220707034351/https://cookiepedia.co.uk/cookies/chat-zopim-notice",
     "http://web.archive.org/web/20220707034351/https://cookiepedia.co.uk/cookies/_biz_ABTestA",
     "http://web.archive.org/web/20220707034351/https://www.zendesk.co.uk/company/agreements-and-terms/cookie-policy/",
@@ -12283,7 +12282,10 @@
     "https://www.yamaki.co.jp/katsuobushi-plus/?utm_source=orangepage&utm_medium=referral&utm_campaign=202611_kodomo_orangepage_tieup",
     "https://www.lifecorp.jp/",
     "https://www.maruetsu.co.jp/",
-    "https://www.suntory.co.jp/wine/original/akadama/premium/"
+    "https://www.suntory.co.jp/wine/original/akadama/premium/",
+    "http://web.archive.org/web/20220809081334/https://kiosk.cookiepro.com/start-scan?source=cookiepedia",
+    "http://web.archive.org/web/20220809081334/https://tcf.cookiepedia.co.uk/",
+    "http://web.archive.org/web/20220809081334/https://www.cookiepro.com/cookie-consent/"
   ],
   "visited": [
     "https://note.com/",
@@ -13781,7 +13783,8 @@
     "https://www.orangepage.net/kodomop/series_k/omisohan/338623",
     "https://www.orangepage.net/life-style/series-life-style/kekekuku/337514",
     "https://www.orangepage.net/comic/series-comic/tenngunodaidokoro/335368",
-    "https://www.orangepage.net/food/juniorcooking2026/317453"
+    "https://www.orangepage.net/food/juniorcooking2026/317453",
+    "http://web.archive.org/web/20220707034351/https://cookiepedia.co.uk/cookies/flight"
   ],
   "notes": [
     "57日目: 青空文庫編 青空文庫の提案、リフォームシオン|リフォームを山形県東根市でするなら、芋煮会でイモニケーション！！ | Nスタ 2015/11/03(火)16:53のニュース | TVでた蔵(むかしのすがた)、https://web.archive.org/web/19981212031407/http://www.nifty.com/",
@@ -13813,17 +13816,19 @@
     "83日目: むろずみこども園 - Wikipedia、harper_core - Rust(むかしのすがた)、ESLint Plugin、GitHub Shop",
     "84日目: 金曜ロードショー、東大は選択肢の一つ、「渋幕・渋渋の奇跡」のわけ｜NIKKEI STYLE、フランス人から「神無月は出雲以外の神社は閉まるのか」と聞かれたので別に閉まらない、と答えたら宗教観の違いが見えた話 - Togetter、Wikipedia、はてなブックマーク",
     "85日目: Yahoo!ジオシティーズ - コミュニティ、小説家になろう - みんなのための小説投稿サイト、tuto:tuto4:index    [JRES : Les Journées Réseaux]、人気ブログランキングとブログ検索 にほんブログ村、たばこのポイ捨てが、なぜこんな大惨事に…消防隊２人死亡の道頓堀ビル火災は「想定しがたい経過だった」　 全容判明、原因は大阪の「象徴」にあった　 | NEWSjp",
-    "86日目: 小出有棟 - Wikipedia、オレンジページnet"
+    "86日目: 小出有棟 - Wikipedia、オレンジページnet、flight cookie name search results | Cookiepedia"
   ],
   "today_walk": {
     "date": "2026-12-06",
     "seen": [
       "小出有棟 - Wikipedia",
-      "オレンジページnet"
+      "オレンジページnet",
+      "flight cookie name search results | Cookiepedia"
     ],
     "brought": [
       272,
-      1086
+      1086,
+      13
     ]
   },
   "inner_voice": [
@@ -14433,14 +14438,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "isni.org",
-    "hbb.afl.rakuten.co.jp",
-    "www.yamagata-airport.co.jp",
-    "jahis.law.nagoya-u.ac.jp",
-    "第4回 国語研数理セミナー「学習ダイナミクスへの物理学的アプローチ : 深層学習",
-    "rkb.jp"
+    "srmvr.com",
+    "www.mitre.org",
+    "www.ai-gakkai.or.jp",
+    "www.saishunkan.co.jp",
+    "Yahoo!ジオシティーズ - コミュニティ",
+    "ジオシティーズ ジャパン - 日本最大のコミュニティサイト"
   ],
-  "how_many_places_left": 4967,
+  "how_many_places_left": 4969,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -14636,7 +14641,8 @@
     "www02.geocities.co.jp": "Yahoo!ジオシティーズ - コミュニティ",
     "www.jres.org": "Wayback Machine",
     "news.jp": "NEWSjp",
-    "www.orangepage.net": "第14回ジュニア料理選手権 WEB投票【個人部門】 | ジュニア料理選手権202"
+    "www.orangepage.net": "第14回ジュニア料理選手権 WEB投票【個人部門】 | ジュニア料理選手権202",
+    "cookiepedia.co.uk": "flight cookie name search results | Cook"
   },
   "went_home": {
     "date": "2026-12-06",
@@ -14649,25 +14655,6 @@
   "met_today": {
     "date": "2026-12-06",
     "words": [
-      "ある",
-      "めた",
-      "では",
-      "など",
-      "参加",
-      "ながら",
-      "いて",
-      "ない",
-      "状況",
-      "その",
-      "となった",
-      "となって",
-      "一部",
-      "になって",
-      "において",
-      "となり",
-      "なお",
-      "2000",
-      "14",
       "12",
       "でも",
       "11",
@@ -15048,7 +15035,26 @@
       "改善",
       "せん",
       "思う",
-      "戻る"
+      "戻る",
+      "8",
+      "2021",
+      "22",
+      "2023",
+      "this",
+      "://",
+      "org",
+      "34",
+      "of",
+      "to",
+      "for",
+      "in",
+      "the",
+      "is",
+      "31",
+      "15",
+      "5",
+      "be",
+      "2020"
     ]
   },
   "wants_to_say": [
@@ -17143,10 +17149,10 @@
       "day": "2026-12-06"
     }
   ],
-  "understood_usually": 0.53502,
+  "understood_usually": 0.538661,
   "its_ways": {
     "pages_per_site": 8.7,
-    "pull_of_japanese": 1.92,
+    "pull_of_japanese": 1.91,
     "feeling_keen": 0.35,
     "wish_to_return": 2.0
   },
@@ -17842,7 +17848,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-06 18",
+  "woke_at": "2026-12-06 19",
   "blog_titles": {
     "seen": 65,
     "closed": 1,
@@ -18051,7 +18057,8 @@
     "www02.geocities.co.jp",
     "www.jres.org",
     "news.jp",
-    "www.orangepage.net"
+    "www.orangepage.net",
+    "cookiepedia.co.uk"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -18892,7 +18899,8 @@
     "「ぼく、今日料理してないじゃん！」と猛抗議⁉　長男、料理に目覚める｜DJみそしるとMCごはん | こどもオレンジページnet | DJみそしるとMCごはんの「おれん家ページ」 | オレンジページnet",
     "【くどうれいん書き下ろし食エッセイ連載】vol.17 ラーメンライスとの再会 | けえけえくうくう　くどう れいん | オレンジページnet",
     "【期間限定】皮から作る茄子の水餃子。自家製ジェノベーゼを添えて／天狗の台所(6) | 天狗の台所 | オレンジページnet",
-    "第14回ジュニア料理選手権 WEB投票【個人部門】 | ジュニア料理選手権2026 | オレンジページnet"
+    "第14回ジュニア料理選手権 WEB投票【個人部門】 | ジュニア料理選手権2026 | オレンジページnet",
+    "flight cookie name search results | Cookiepedia"
   ],
   "translated_lately": [
     "2008 → 2008年",
