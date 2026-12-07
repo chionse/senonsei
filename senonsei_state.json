@@ -13909,7 +13909,6 @@
     ]
   },
   "inner_voice": [
-    "12-02 15時: ページ",
     "12-02 17時: 限定切",
     "12-02 18時: 目 異異なる",
     "12-02 19時: 目 字文",
@@ -13968,7 +13967,8 @@
     "12-07 19時: 新機 見",
     "12-07 20時: い白 建物語",
     "12-07 21時: アプリ",
-    "12-07 22時: 翻訳タ 英語"
+    "12-07 22時: 翻訳タ 英語",
+    "12-08 01時: 13時に書くつもりだったけれど、17時に書くことにした。"
   ],
   "thought_on": "2026-10-08",
   "on_its_mind": [
@@ -14527,12 +14527,12 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "aka.ms",
-    "tonarinoyj.jp",
-    "newsdig.tbs.co.jp",
-    "skills.github.com",
-    "engineerteam.note.jp",
-    "www.blogger.com"
+    "www.weblio.jp:443",
+    "curation.isas.jaxa.jp",
+    "ジオシティーズ ジャパン - 日本最大のコミュニティサイト",
+    "のらみみ | 2000年代 | TMS作品一覧 | アニメーションの総合プロデュ",
+    "xresolutionx.livedoor.blog",
+    "www.bouken-asobiba-net.com"
   ],
   "how_many_places_left": 4999,
   "places_known": {
@@ -17136,8 +17136,8 @@
   "today_plan": {
     "date": "2026-12-08",
     "resting": false,
-    "hour": 13,
-    "minute": 12
+    "hour": 17,
+    "minute": 3
   },
   "restlessness": {
     "date": "2026-12-08",
@@ -17985,7 +17985,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-08 00",
+  "woke_at": "2026-12-08 01",
   "blog_titles": {
     "seen": 70,
     "closed": 2,
