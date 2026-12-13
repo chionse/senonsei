@@ -6167,7 +6167,12 @@
     "柘",
     "炸",
     "🐜",
-    "💨"
+    "💨",
+    "⟡",
+    "█",
+    "₃",
+    "₈",
+    "Ξ"
   ],
   "learned_words": [
     "など",
@@ -7663,7 +7668,6 @@
     "https://subscriptions.thenation.com/TNA/?f=Site01&s=F5X001",
     "https://jekyllrb.com",
     "https://ncode.syosetu.com/n1442ll/",
-    "https://axayacatl.neocities.org",
     "https://opac.sbn.it/nome/RAVV105192",
     "https://ezdog.press/shinzo-abe-shooting-from-the-socionarratological-point-of-view.html",
     "https://web.archive.org/web/20160914023039/http://www.koekaki.com/",
@@ -14222,7 +14226,13 @@
     "https://chionse.github.io/senonsei/index.html",
     "https://chionse.github.io/senonsei/profile.html",
     "https://chionse.github.io/senonsei/memo.html",
-    "https://chionse.github.io/senonsei/himitsu.html"
+    "https://chionse.github.io/senonsei/himitsu.html",
+    "https://axayacatl.neocities.org",
+    "https://axayacatl.neocities.org/photos",
+    "https://axayacatl.neocities.org/ask",
+    "https://axayacatl.neocities.org/terminal",
+    "https://axayacatl.neocities.org/diary",
+    "https://axayacatl.neocities.org/shop"
   ],
   "notes": [
     "64日目: 朝葉ことの - Wikipedia、Wayback Machine(むかしのすがた)、Free Grammar & Spell Checker — Private, No AI",
@@ -14254,11 +14264,16 @@
     "90日目: MACKAGE JAPAN Official Online Store ｜ MACKAGE (マッカージュ) 日本公式サイト(むかしのすがた)、BSky Atlas - Engagement-Based Social Graph by Jaz (jaz.bsky.social)(むかしのすがた)、草加市障害サービス事業所　つばさの森 | 草加市社会福祉事業団（社会福祉法人）(むかしのすがた)、文化 - Wikipedia",
     "91日目: 第二子を出産して育児に追われていたある日、リビングで見知らぬ子供二人が昼寝してた。事情を聞いてみたら… | 修羅場ライフ速報、日本の行事・暦―気軽に、楽しく取り入れよう、Arch Linux - harper 3.4.0-1 (x86_64)",
     "92日目: Wayback Machine(むかしのすがた)、女子高生 - Wikipedia、プログラミング言語 Ruby30 周年記念イベント レポート、.˚○ • °  seal pool 𓈒𓏸.°•、はてなブックマーク - 人気エントリー - 総合",
-    "93日目: 何も見られなかった"
+    "93日目: ORACLE | Who Do You Talk to When No One Is Watching? | Axayacatl"
   ],
   "today_walk": {
     "date": "2026-12-13",
-    "seen": []
+    "seen": [
+      "ORACLE | Who Do You Talk to When No One Is Watching? | Axayacatl"
+    ],
+    "brought": [
+      361
+    ]
   },
   "inner_voice": [
     "12-08 12時: 自由 楽む",
@@ -14921,14 +14936,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "のらみみ | 2000年代 | TMS作品一覧 | アニメーションの総合プロデュ",
-    "www.netlab.jp",
-    "www.kindaikagaku.co.jp",
-    "make.wordpress.org",
-    "dataservice.liveontv.jp",
-    "yozora.main.jp"
+    "www.caa.go.jp",
+    "tailwindcss.com",
+    "一覧ページ｜MACKAGE (マッカージュ) 日本公式サイト",
+    "github.githubassets.com",
+    "hatena-announce.hatenastaff.com",
+    "pacific-realty.jp"
   ],
-  "how_many_places_left": 4999,
+  "how_many_places_left": 4998,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -15144,7 +15159,8 @@
     "archlinux.org": "Arch Linux - harper 3.4.0-1 (x86_64) - F",
     "fonts.shopifycdn.com": "Wayback Machine(むかしのすがた)",
     "magazine.rubyist.net": "Rubyist Magazine 0028 号",
-    "soapbubbleseal.net": ".˚○ • °  seal pool 𓈒𓏸.°•"
+    "soapbubbleseal.net": ".˚○ • °  seal pool 𓈒𓏸.°•",
+    "axayacatl.neocities.org": "Noetic Lexicon | Axayacatl | Occult Soft"
   },
   "went_home": {
     "date": "2026-12-13",
@@ -15157,23 +15173,6 @@
   "met_today": {
     "date": "2026-12-13",
     "words": [
-      "どう",
-      "ちゃん",
-      "安心",
-      "英語版",
-      "死亡",
-      "アフリカ",
-      "高校",
-      "スーパー",
-      "大阪",
-      "リーグ",
-      "公表",
-      "一つ",
-      "多数",
-      "スティーブン",
-      "発言",
-      "エピソード",
-      "なんて",
       "日付",
       "普通",
       "もちろん",
@@ -15556,7 +15555,24 @@
       "時点",
       "認識",
       "できてい",
-      "生活"
+      "生活",
+      "to",
+      "the",
+      "is",
+      "of",
+      "be",
+      "for",
+      "in",
+      "The",
+      "),",
+      "by",
+      "this",
+      ".,",
+      "70",
+      "60",
+      "72",
+      "80",
+      "100"
     ]
   },
   "wants_to_say": [
@@ -16577,9 +16593,9 @@
     },
     {
       "what": "//",
-      "since": "2026-11-14",
+      "since": "2026-12-13",
       "first": "2026-11-02",
-      "times": 2,
+      "times": 3,
       "said": "2026-11-25"
     },
     {
@@ -17095,9 +17111,9 @@
     },
     {
       "what": "),",
-      "since": "2026-11-21",
+      "since": "2026-12-13",
       "first": "2026-11-21",
-      "times": 1,
+      "times": 2,
       "said": ""
     },
     {
@@ -17789,10 +17805,10 @@
       "day": "2026-12-12"
     }
   ],
-  "understood_usually": 0.527263,
+  "understood_usually": 0.490058,
   "its_ways": {
     "pages_per_site": 8.2,
-    "pull_of_japanese": 2.08,
+    "pull_of_japanese": 2.09,
     "feeling_keen": 0.36,
     "wish_to_return": 1.9
   },
@@ -18488,7 +18504,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-13 10",
+  "woke_at": "2026-12-13 11",
   "blog_titles": {
     "seen": 84,
     "closed": 2,
@@ -18717,7 +18733,8 @@
     "archlinux.org",
     "fonts.shopifycdn.com",
     "magazine.rubyist.net",
-    "soapbubbleseal.net"
+    "soapbubbleseal.net",
+    "axayacatl.neocities.org"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -19630,7 +19647,11 @@
     ".˚○ • °  seal pool 𓈒𓏸.°•",
     "[B! space] ボイジャー1号、データ送信再開も根本原因は分からず　往復48時間の遠隔トラブルシューティング",
     "[B! 虚構新聞] 唾液から「固唾」の析出に成功　製薬応用も　千葉電波大",
-    "[B! security] 2Shellの価値は / She said, “Don’t make others suffer for your personal clout.” - NTT docomo Business Engineers' Blog"
+    "[B! security] 2Shellの価値は / She said, “Don’t make others suffer for your personal clout.” - NTT docomo Business Engineers' Blog",
+    "ORACLE | Who Do You Talk to When No One Is Watching? | Axayacatl",
+    "terminal | nuclear energy, technology & culture | Axayacatl",
+    "my Diary | Axayacatl | Personal Gnosis Archive",
+    "Noetic Lexicon | Axayacatl | Occult Software & Unorthodox Technology"
   ],
   "translated_lately": [
     "2008 → 2008年",
@@ -19653,7 +19674,8 @@
     "2008 → 2008年",
     "2008 → 2008年",
     "2008 → 2008年",
-    "2008 → 2008年"
+    "2008 → 2008年",
+    "1972 → 1972年"
   ],
   "shiori": {},
   "books_read": [
