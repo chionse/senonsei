@@ -14293,7 +14293,6 @@
     ]
   },
   "inner_voice": [
-    "12-09 07時: 特集 目",
     "12-09 08時: ーペジ",
     "12-09 10時: 自由 楽しむ",
     "12-09 12時: も 目",
@@ -14352,7 +14351,8 @@
     "12-13 18時: ぶぶん ふら ひことと 枚一",
     "12-13 19時: 目 頭部屋 顔 ーペジ 異る",
     "12-13 20時: 千遠生 全 軍場艦島 ふいら",
-    "12-13 21時: 最近覚えた言葉 一い枚 軍艦島"
+    "12-13 21時: 最近覚えた言葉 一い枚 軍艦島",
+    "12-14 01時: 20時に書くつもりだったけれど、21時に書くことにした。"
   ],
   "thought_on": "2026-10-08",
   "on_its_mind": [
@@ -14953,12 +14953,12 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "art.nikkei-ps.co.jp",
-    "realsound.jp",
-    "www.resort-naturista-grottamiranda.com",
-    "www.cairn.info",
-    "www.taito.co.jp",
-    "一覧ページ｜MACKAGE (マッカージュ) 日本公式サイト"
+    "「持ってきた手土産が仏壇に供えられること」は悲しむべきことなのか？ - Toge",
+    "www.digimart.net",
+    "ssd.jpl.nasa.gov",
+    "www.nichibenren.or.jp",
+    "www.rakuten-sec.co.jp",
+    "長塚節 長塚節歌集　上"
   ],
   "how_many_places_left": 5000,
   "places_known": {
@@ -17676,8 +17676,8 @@
   "today_plan": {
     "date": "2026-12-14",
     "resting": false,
-    "hour": 20,
-    "minute": 29
+    "hour": 21,
+    "minute": 24
   },
   "restlessness": {
     "date": "2026-12-14",
@@ -18529,7 +18529,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-14 00",
+  "woke_at": "2026-12-14 01",
   "blog_titles": {
     "seen": 84,
     "closed": 2,
