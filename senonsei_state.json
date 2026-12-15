@@ -7854,7 +7854,6 @@
     "http://web.archive.org/web/20220707042814/https://hootsuite.com/",
     "https://to-corona-ex.com/episodes/278490596037239",
     "https://www.yumpu.com/en/document/read/18620778/the-japanese-market-for-uk-films-bfi",
-    "http://www.lavenderink.org",
     "https://hcp.hms.harvard.edu/news/study-finds-immigrant-caregivers-essential-growing-population-need-care",
     "https://igr.jp/wp-content/uploads/2024/09/%E2%98%8520240912-%E9%89%84%E9%81%93%E6%97%85%E5%AE%A2%E9%81%8B%E8%B3%83%E3%81%AE%E6%94%B9%E5%AE%9A%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf",
     "https://www.fujitv.co.jp/company/news/250331_2.pdf",
@@ -12739,7 +12738,8 @@
     "http://beauty.kokode.jp/",
     "http://jj-jj.net",
     "http://web.archive.org/web/20080819233547/http://bugs.splitbrain.org/",
-    "https://meetomattic.com/"
+    "https://meetomattic.com/",
+    "http://web.archive.org/web/20140103025311*/http://lavenderink.org/"
   ],
   "visited": [
     "https://note.com/",
@@ -14416,7 +14416,8 @@
     "http://web.archive.org/web/20201009012102/https://hellofive.jp/program/muspopradio/",
     "http://web.archive.org/web/20201009012102/https://hellofive.jp/program/ishikawaclub/",
     "http://web.archive.org/web/20261016053236/https://j-defense.ikaros.jp/",
-    "http://web.archive.org/web/20261005054431/https://j-defense.ikaros.jp/docs/mod/005692.html"
+    "http://web.archive.org/web/20261005054431/https://j-defense.ikaros.jp/docs/mod/005692.html",
+    "http://www.lavenderink.org"
   ],
   "notes": [
     "66日目: Le droit d’auteur renouvelé | FAITS ET CAUSES、Show Business: What's Old Is Gold: A Triumph for Indy - TIME、長塚節 長塚節歌集　上、長塚節 長塚節歌集　上",
@@ -14448,19 +14449,21 @@
     "92日目: Wayback Machine(むかしのすがた)、女子高生 - Wikipedia、プログラミング言語 Ruby30 周年記念イベント レポート、.˚○ • °  seal pool 𓈒𓏸.°•、はてなブックマーク - 人気エントリー - 総合",
     "93日目: ORACLE | Who Do You Talk to When No One Is Watching? | Axayacatl、ペイント漫画保管庫",
     "94日目: 【令和改訂版】元福岡市民が全力で1泊2日の福岡市周辺観光してみた - はげあたま.org、生物多様性センター(環境省 自然環境局)、Vicifons:Scriptorium - Wikisource(むかしのすがた)",
-    "95日目: Subscribe - The Atavist Magazine、エフエム石川、日本の防衛と安全保障の今を伝える｜［J ディフェンス ニュース］"
+    "95日目: Subscribe - The Atavist Magazine、エフエム石川、日本の防衛と安全保障の今を伝える｜［J ディフェンス ニュース］、Lavender Ink - Diálogos - Rebirth(むかしのすがた)"
   ],
   "today_walk": {
     "date": "2026-12-15",
     "seen": [
       "Subscribe - The Atavist Magazine",
       "エフエム石川",
-      "日本の防衛と安全保障の今を伝える｜［J ディフェンス ニュース］"
+      "日本の防衛と安全保障の今を伝える｜［J ディフェンス ニュース］",
+      "Lavender Ink - Diálogos - Rebirth(むかしのすがた)"
     ],
     "brought": [
       54,
       1539,
-      955
+      955,
+      2
     ]
   },
   "inner_voice": [
@@ -15148,12 +15151,12 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "www.cc2.co.jp",
-    "ir.note.jp",
-    "イーロン・マスク氏 ツイッターと合意の買収計画を撤回 | NHK | IT・ネッ",
-    "www.earth.jp",
-    "forums.somethingawful.com",
-    "カスタマーサポートツール15社を徹底比較　おすすめツールの料金・機能・特徴"
+    "thinkit.co.jp",
+    "fukuoka-leapup.jp",
+    "www.nnn.co.jp",
+    "のらみみ | 2000年代 | TMS作品一覧 | アニメーションの総合プロデュ",
+    "www.town.yuza.yamagata.jp",
+    "internet.watch.impress.co.jp"
   ],
   "how_many_places_left": 5000,
   "places_known": {
@@ -15378,7 +15381,8 @@
     "www.biodic.go.jp": "データファイル - モニタリングサイト1000",
     "la.wikisource.org": "Conlationes usoris Doug - Wikisource",
     "hellofive.jp": "おもしろ石川倶楽部 | プログラム | エフエム石川",
-    "j-defense.ikaros.jp": "人事発令　令和8年8月1日・2日・3日付け、1佐職人事（陸自241名、海自20名"
+    "j-defense.ikaros.jp": "人事発令　令和8年8月1日・2日・3日付け、1佐職人事（陸自241名、海自20名",
+    "www.lavenderink.org": "Lavender Ink - Diálogos - Rebirth(むかしのすが"
   },
   "went_home": {
     "date": "2026-12-15",
@@ -15391,11 +15395,6 @@
   "met_today": {
     "date": "2026-12-15",
     "words": [
-      "中",
-      "けに",
-      "行う",
-      "最後",
-      "あった",
       "ため",
       "しかし",
       "になり",
@@ -15790,7 +15789,12 @@
       "取得",
       "拡大",
       "です",
-      "紹介"
+      "紹介",
+      "2001",
+      "2013",
+      "2015",
+      "to",
+      "page"
     ]
   },
   "wants_to_say": [
@@ -18087,10 +18091,10 @@
       "day": "2026-12-15"
     }
   ],
-  "understood_usually": 0.495017,
+  "understood_usually": 0.508849,
   "its_ways": {
     "pages_per_site": 8.0,
-    "pull_of_japanese": 2.12,
+    "pull_of_japanese": 2.13,
     "feeling_keen": 0.36,
     "wish_to_return": 2.0
   },
@@ -18786,7 +18790,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-15 18",
+  "woke_at": "2026-12-15 19",
   "blog_titles": {
     "seen": 94,
     "closed": 2,
@@ -19022,7 +19026,8 @@
     "www.biodic.go.jp",
     "la.wikisource.org",
     "hellofive.jp",
-    "j-defense.ikaros.jp"
+    "j-defense.ikaros.jp",
+    "www.lavenderink.org"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -19968,7 +19973,8 @@
     "ほくりくアイドル部 放課後ホリデイ muspop RADIO♪ | プログラム | エフエム石川",
     "おもしろ石川倶楽部 | プログラム | エフエム石川",
     "日本の防衛と安全保障の今を伝える｜［J ディフェンス ニュース］",
-    "人事発令　令和8年8月1日・2日・3日付け、1佐職人事（陸自241名、海自20名、空自56名）｜Jディフェンスニュース（自衛隊・防衛省のニュース）"
+    "人事発令　令和8年8月1日・2日・3日付け、1佐職人事（陸自241名、海自20名、空自56名）｜Jディフェンスニュース（自衛隊・防衛省のニュース）",
+    "Lavender Ink - Diálogos - Rebirth(むかしのすがた)"
   ],
   "translated_lately": [
     "2008 → 2008年",
