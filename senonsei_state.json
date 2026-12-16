@@ -11349,7 +11349,6 @@
     "http://web.archive.org/web/20200926180154/http://www.shirayama.or.jp/shrine/shrine25.html",
     "https://abnormalsweater.neocities.org",
     "https://nigewaka.run/",
-    "http://web.archive.org/web/20220809081334/https://kiosk.cookiepro.com/start-scan?source=cookiepedia",
     "https://www.soken.ac.jp/admission/application_info/jls/index.html",
     "http://thewilddetectives.com/",
     "https://dragonball-super.com",
@@ -14470,7 +14469,9 @@
     "https://tabizine.jp/2018/11/05/214954/",
     "https://tabizine.jp/2018/03/13/178752/",
     "https://tabizine.jp/article/690554/",
-    "https://tabizine.jp/article/64342/"
+    "https://tabizine.jp/article/64342/",
+    "http://web.archive.org/web/20220809081334/https://kiosk.cookiepro.com/start-scan?source=cookiepedia",
+    "http://web.archive.org/web/20220529233511*/https://kiosk.cookiepro.com/start-scan?source=cookiepedia"
   ],
   "notes": [
     "68日目: CNN Chile、Wikivoyage – Informazioni di viaggio gratuite dal mondo、【公式】広告問い合わせ・媒体資料 | マイナビニュース/TECH＋、https://web.archive.org/web/19981212031407/http://www.nifty.com/",
@@ -14502,15 +14503,17 @@
     "94日目: 【令和改訂版】元福岡市民が全力で1泊2日の福岡市周辺観光してみた - はげあたま.org、生物多様性センター(環境省 自然環境局)、Vicifons:Scriptorium - Wikisource(むかしのすがた)",
     "95日目: Subscribe - The Atavist Magazine、エフエム石川、日本の防衛と安全保障の今を伝える｜［J ディフェンス ニュース］、Lavender Ink - Diálogos - Rebirth(むかしのすがた)、はてなブックマーク - 新着エントリー - 総合",
     "96日目: 【求人情報】サービス企画職・PHPエンジニア職募集のお知らせ | 小説家になろうグループ公式ブログ(むかしのすがた)",
-    "97日目: TABIZINE～人生に旅心を～"
+    "97日目: TABIZINE～人生に旅心を～、Website Scanner | CookiePro"
   ],
   "today_walk": {
     "date": "2026-12-17",
     "seen": [
-      "TABIZINE～人生に旅心を～"
+      "TABIZINE～人生に旅心を～",
+      "Website Scanner | CookiePro"
     ],
     "brought": [
-      793
+      793,
+      4
     ]
   },
   "inner_voice": [
@@ -15198,14 +15201,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "『アストラエ・オラティオ』新たな“ギャル”「糸之式七瀬」が公開！生真面目な自称パ",
-    "www.cl.ecei.tohoku.ac.jp",
-    "www.kandagaigo.ac.jp",
-    "sabrin.party",
-    "railf.jp",
-    "natalie.mu"
+    "www.env.go.jp",
+    "darasan-anime.com",
+    "devin.ai",
+    "www.nissan.co.jp",
+    "www.nmda.or.jp",
+    "ミニ四駆好き？"
   ],
-  "how_many_places_left": 5000,
+  "how_many_places_left": 4999,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -15431,7 +15434,8 @@
     "j-defense.ikaros.jp": "人事発令　令和8年8月1日・2日・3日付け、1佐職人事（陸自241名、海自20名",
     "www.lavenderink.org": "Lavender Ink - Diálogos - Rebirth(むかしのすが",
     "blog.syosetu.com": "Wayback Machine",
-    "tabizine.jp": "優しい嘘。ドイツの老人ホームが用意したニセモノのバス停 | TABIZINE～人"
+    "tabizine.jp": "優しい嘘。ドイツの老人ホームが用意したニセモノのバス停 | TABIZINE～人",
+    "kiosk.cookiepro.com": "Wayback Machine"
   },
   "went_home": {
     "date": "2026-12-17",
@@ -15444,27 +15448,6 @@
   "met_today": {
     "date": "2026-12-17",
     "words": [
-      "ケース",
-      "国内",
-      "海外",
-      "韓国",
-      "りで",
-      "本当",
-      "すか",
-      "実現",
-      "です",
-      "22",
-      "自由",
-      "メディア",
-      "日常",
-      "提案",
-      "the",
-      "フォロー",
-      "page",
-      ".,",
-      "by",
-      "ころ",
-      "興味",
       "けれど",
       "どう",
       "のか",
@@ -15843,7 +15826,28 @@
       "男性",
       "りに",
       "白い",
-      "2026"
+      "2026",
+      "66",
+      "2020",
+      "01",
+      "29",
+      "2021",
+      "2023",
+      "this",
+      "The",
+      "org",
+      "in",
+      "for",
+      "is",
+      "to",
+      "14",
+      "be",
+      "of",
+      "3",
+      "5",
+      "78",
+      "501",
+      ")("
     ]
   },
   "wants_to_say": [
@@ -18154,10 +18158,10 @@
       "day": "2026-12-15"
     }
   ],
-  "understood_usually": 0.529869,
+  "understood_usually": 0.518855,
   "its_ways": {
     "pages_per_site": 7.9,
-    "pull_of_japanese": 2.14,
+    "pull_of_japanese": 2.15,
     "feeling_keen": 0.37,
     "wish_to_return": 2.0
   },
@@ -18853,7 +18857,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-17 07",
+  "woke_at": "2026-12-17 08",
   "blog_titles": {
     "seen": 54,
     "closed": 1,
@@ -19092,7 +19096,8 @@
     "j-defense.ikaros.jp",
     "www.lavenderink.org",
     "blog.syosetu.com",
-    "tabizine.jp"
+    "tabizine.jp",
+    "kiosk.cookiepro.com"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -20052,7 +20057,8 @@
     "【インタビュー】ドラマ版『ルームロンダリング』／女優 池田エライザ〜幽霊と話せる御子ちゃんがついに旅に出る・・・！？〜 | TABIZINE～人生に旅心を～",
     "【特集】ようこそ、世界のドラッグストアを巡る旅へ！ | TABIZINE～人生に旅心を～",
     "【話題の「パン＆20種チーズ食べ放題」90分行ってみた！】川崎・ラ チッタデッラ「La Petite Fromagerie 〜小さなチーズの店〜」 | TABIZINE～人生に旅心を～",
-    "優しい嘘。ドイツの老人ホームが用意したニセモノのバス停 | TABIZINE～人生に旅心を～"
+    "優しい嘘。ドイツの老人ホームが用意したニセモノのバス停 | TABIZINE～人生に旅心を～",
+    "Website Scanner | CookiePro"
   ],
   "translated_lately": [
     "2008 → 2008年",
