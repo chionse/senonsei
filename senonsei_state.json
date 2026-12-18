@@ -11054,7 +11054,6 @@
     "https://io.cyberdefense.jp/entry/antivirus/",
     "https://mobile-wifi.news.mynavi.jp",
     "https://philpapers.org/rec/NAGWII",
-    "https://englishcompany.jp/trainers/profile/?id=14",
     "https://www.4gamer.net/games/999/G999905/20230512053/",
     "http://web.archive.org/web/20220524005557/https://bit.ly/2KoiUBi",
     "https://www.at-s.com/sports/article/sumo/803333.html秋場所も観客の上限約２５００人",
@@ -11909,7 +11908,6 @@
     "https://tatras-official.jp/products/aveci?utm_source=STORY&utm_medium=referral&utm_campaign=tie-up1030",
     "https://voluntas.ghost.io/2026-10-first-half-llm/",
     "https://videopress.com/osd.xml",
-    "https://ndlsearch.ndl.go.jp/api/openurl?any=%22%E3%82%80%E3%82%8D%E3%81%9A%E3%81%BF%E3%81%93%E3%81%A9%E3%82%82%E5%9C%92%22",
     "http://web.archive.org/web/20261016053236/https://www.mdn.co.jp/",
     "https://www.kobayashi.co.jp/koba/",
     "https://votoms-gh.com",
@@ -12792,7 +12790,10 @@
     "https://nafca.jp/",
     "https://et.wikipedia.org/wiki/",
     "https://levtech.jp/media/detail_949/",
-    "http://web.archive.org/web/20250911061130/https://ijuken.com/prod/user/dnkn/public/"
+    "http://web.archive.org/web/20250911061130/https://ijuken.com/prod/user/dnkn/public/",
+    "http://web.archive.org/web/20201030103016/https://studyhacker.jp/",
+    "http://web.archive.org/web/20201030103016/https://jelca.org/",
+    "http://web.archive.org/web/20201030103016/https://recruit.englishcompany.jp/"
   ],
   "visited": [
     "https://note.com/",
@@ -14497,7 +14498,8 @@
     "https://s1.wp.com/opensearch.xml",
     "https://denken-test.jp/culture_industry/",
     "http://web.archive.org/web/20240919065933/https://denken-test.jp/culture_industry/page/4/",
-    "http://web.archive.org/web/20240919065933/https://denken-test.jp/culture_industry/page/3/"
+    "http://web.archive.org/web/20240919065933/https://denken-test.jp/culture_industry/page/3/",
+    "https://englishcompany.jp/trainers/profile/?id=14"
   ],
   "notes": [
     "69日目: エンジン形式 - Wikipedia、広瀬 正志 – 株式会社 ぷろだくしょんバオバブ、2020年秋アニメなに見てる？ オンエア前調査の王者「魔法科高校の劣等生」を抑えた1位は!?　dアニメストア調査 | アニメ！アニメ！、長塚節 長塚節歌集　上",
@@ -14529,19 +14531,21 @@
     "95日目: Subscribe - The Atavist Magazine、エフエム石川、日本の防衛と安全保障の今を伝える｜［J ディフェンス ニュース］、Lavender Ink - Diálogos - Rebirth(むかしのすがた)、はてなブックマーク - 新着エントリー - 総合",
     "96日目: 【求人情報】サービス企画職・PHPエンジニア職募集のお知らせ | 小説家になろうグループ公式ブログ(むかしのすがた)",
     "97日目: TABIZINE～人生に旅心を～、Website Scanner | CookiePro、週 - Wikipedia、Home - Campeggio Naturista Costalunga",
-    "98日目: MicroAd Recruit、https://s1.wp.com/opensearch.xml、伝統文化を知る|日本伝統文化検定(むかしのすがた)"
+    "98日目: MicroAd Recruit、https://s1.wp.com/opensearch.xml、伝統文化を知る|日本伝統文化検定(むかしのすがた)、trainers(むかしのすがた)"
   ],
   "today_walk": {
     "date": "2026-12-18",
     "seen": [
       "MicroAd Recruit",
       "https://s1.wp.com/opensearch.xml",
-      "伝統文化を知る|日本伝統文化検定(むかしのすがた)"
+      "伝統文化を知る|日本伝統文化検定(むかしのすがた)",
+      "trainers(むかしのすがた)"
     ],
     "brought": [
       57,
       0,
-      144
+      144,
+      9
     ]
   },
   "inner_voice": [
@@ -15241,14 +15245,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "learn.microsoft.com",
-    "artlibre.org",
-    "金曜ロードショー",
-    "www.performing-arts.eu",
-    "www.igr.jp",
-    "How We Protect Your Service Data (Innova"
+    "行動履歴情報の取り扱いに関する原則 - 株式会社マイクロアド",
+    "eng.jiji.com",
+    "カスタマーサポートツール15社を徹底比較　おすすめツールの料金・機能・特徴",
+    "web-coias.u-aizu.ac.jp",
+    "www.jue.ac.jp",
+    "ameblo.jp"
   ],
-  "how_many_places_left": 4999,
+  "how_many_places_left": 5000,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -15479,7 +15483,8 @@
     "www.costalunga.org": "Home - Campeggio Naturista Costalunga",
     "recruit.microad.co.jp": "大矢 樹 – MicroAd Recruit",
     "s1.wp.com": "https://s1.wp.com/opensearch.xml",
-    "denken-test.jp": "伝統文化を知る|日本伝統文化検定"
+    "denken-test.jp": "伝統文化を知る|日本伝統文化検定",
+    "englishcompany.jp": "trainers(むかしのすがた)"
   },
   "went_home": {
     "date": "2026-12-18",
@@ -15736,7 +15741,22 @@
       "この",
       "りの",
       "したこと",
-      "をご"
+      "をご",
+      "2020",
+      "31",
+      "14",
+      "スタジオ",
+      "にて",
+      "学校",
+      "メッセージ",
+      "学習",
+      "いて",
+      "今後",
+      "成長",
+      "かを",
+      "とても",
+      "にお",
+      "ホーム"
     ]
   },
   "wants_to_say": [
@@ -17895,6 +17915,13 @@
       "first": "2026-12-18",
       "times": 1,
       "said": ""
+    },
+    {
+      "what": "トレーナー",
+      "since": "2026-12-18",
+      "first": "2026-12-18",
+      "times": 1,
+      "said": ""
     }
   ],
   "thinking_about": "とはで開催。のがの人。すべても",
@@ -18061,10 +18088,10 @@
       "day": "2026-12-18"
     }
   ],
-  "understood_usually": 0.546146,
+  "understood_usually": 0.559713,
   "its_ways": {
     "pages_per_site": 7.9,
-    "pull_of_japanese": 2.18,
+    "pull_of_japanese": 2.19,
     "feeling_keen": 0.37,
     "wish_to_return": 2.0
   },
@@ -18760,7 +18787,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-18 13",
+  "woke_at": "2026-12-18 14",
   "blog_titles": {
     "seen": 54,
     "closed": 1,
@@ -19004,7 +19031,8 @@
     "www.costalunga.org",
     "recruit.microad.co.jp",
     "s1.wp.com",
-    "denken-test.jp"
+    "denken-test.jp",
+    "englishcompany.jp"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -19973,7 +20001,8 @@
     "大矢 樹 – MicroAd Recruit",
     "https://s1.wp.com/opensearch.xml",
     "伝統文化を知る|日本伝統文化検定(むかしのすがた)",
-    "伝統文化を知る|日本伝統文化検定"
+    "伝統文化を知る|日本伝統文化検定",
+    "trainers(むかしのすがた)"
   ],
   "translated_lately": [
     "2008 → 2008年",
@@ -20157,11 +20186,11 @@
       191
     ],
     "2026-12-18": [
-      91,
+      97,
       4,
       4,
-      146,
-      43
+      156,
+      46
     ]
   },
   "kanojo_no_honegumi": {
