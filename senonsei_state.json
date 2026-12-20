@@ -14761,7 +14761,6 @@
     ]
   },
   "inner_voice": [
-    "12-15 11時: 記号を置く場所。記号を追加",
     "12-15 12時: ふらいく ひ 一枚 自由",
     "12-15 13時: 一枚 ふらい 軍艦島後 自由",
     "12-15 15時: 遠千生 く全 ひととこ 稿投日",
@@ -14820,7 +14819,8 @@
     "12-20 15時: センター 調調査 総合 知知る",
     "12-20 16時: アニメ などを していま",
     "12-20 17時: 手 探す 目 頭 ページ 顔",
-    "12-20 18時: 協協会"
+    "12-20 18時: 協協会",
+    "12-20 19時: 協協会"
   ],
   "thought_on": "2026-10-08",
   "on_its_mind": [
@@ -15463,12 +15463,12 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "www.notocho.jp",
-    "www.chbooks.com",
-    "laco.st",
-    "Yahoo!ジオシティーズ - コミュニティ",
-    "30MusicChallengeの人気・新着記事まとめ｜note",
-    "www.tv-asahi.co.jp"
+    "kitagunshinkumi.jp",
+    "mastodon.social",
+    "koken-publication.com",
+    "www.weblio.jp:443",
+    "www.preciousplatinum.jp",
+    "fukuoka-leapup.jp"
   ],
   "how_many_places_left": 5000,
   "places_known": {
@@ -19196,7 +19196,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-20 18",
+  "woke_at": "2026-12-20 19",
   "blog_titles": {
     "seen": 55,
     "closed": 1,
