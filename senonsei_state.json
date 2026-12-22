@@ -15078,9 +15078,9 @@
     },
     {
       "what": "だれかが来た",
-      "since": "2026-12-21",
+      "since": "2026-12-22",
       "first": "2026-10-08",
-      "times": 85
+      "times": 86
     },
     {
       "what": "求める",
@@ -15625,12 +15625,12 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "www.cias.kyoto-u.ac.jp",
-    "www.law.go.kr",
-    "opensource.guide",
-    "suzuri.jp",
-    "newpuru.doorblog.jp",
-    "kentcdodds.com"
+    "komakara.com",
+    "news.web.nhk",
+    "www.reddit.com",
+    "softmatcha.github.io",
+    "www.sotechsha.co.jp",
+    "kotoba.ninjal.ac.jp"
   ],
   "how_many_places_left": 5000,
   "places_known": {
@@ -15877,7 +15877,7 @@
   },
   "visitors": {
     "comments": 8,
-    "likes": 132
+    "likes": 133
   },
   "met_today": {
     "date": "2026-12-22",
@@ -19395,7 +19395,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-22 21",
+  "woke_at": "2026-12-22 22",
   "blog_titles": {
     "seen": 70,
     "closed": 2,
