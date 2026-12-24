@@ -12437,7 +12437,6 @@
     "https://shonenjumpplus.com/episode/9253191257382361295",
     "https://www.nintendo.co.jp/ir/finance/hard_soft/index.html",
     "http://web.archive.org/web/20220630221606/https://www.zendesk.fr/company/agreements-and-terms/region-specific-terms/",
-    "http://www.abruzzo-airport.it",
     "https://player.vimeo.com",
     "http://web.archive.org/web/20230307025907/https://recruit.microad.co.jp/",
     "https://web.archive.org/web/20100524110419/http://www.cnn.com/",
@@ -14978,7 +14977,9 @@
     "https://blogmura.com/profiles/10493868/",
     "https://kakuyomu.jp/",
     "https://kakuyomu.jp/works/11054822667159688196/reviews",
-    "https://web.archive.org/web/20001110042600/http://www.justsystem.co.jp/school/index.html"
+    "https://web.archive.org/web/20001110042600/http://www.justsystem.co.jp/school/index.html",
+    "http://www.abruzzo-airport.it",
+    "http://web.archive.org/web/20050101091624*/http://www.abruzzo-airport.it/"
   ],
   "notes": [
     "75日目: 行動履歴情報の取り扱いに関する原則 - 株式会社マイクロアド、Wikipedia、もんごるレポート2007　モンゴルの精進食について | 板橋区、IGRいわて銀河鉄道 - Wikipedia、日本、アメリカ、ドイツ、イギリス、韓国…世界の自動車税事情(むかしのすがた)",
@@ -15010,15 +15011,17 @@
     "101日目: README.jp へようこそ！、世界平和研究所 - Wikipedia、『note組大きくリードしてます。はてな組も頑張ってください』 - orangestar2",
     "102日目: 中日新聞フォトサービス、CDJournal.com、David Chalmers: How do you explain consciousness? | TED Talk、メインページ - Wikipedia(むかしのすがた)",
     "103日目: 季節の花300、創業1587年　四百余年の心と技―　■筑紫菓匠「五十二萬石　如水庵」■　WEB SHOPPING(むかしのすがた)、人気ブログランキングとブログ検索 にほんブログ村、無料で小説を書ける、読める、伝えられる - カクヨム",
-    "104日目: JUST SYSTEM & School"
+    "104日目: JUST SYSTEM & School、Wayback Machine(むかしのすがた)"
   ],
   "today_walk": {
     "date": "2026-12-24",
     "seen": [
-      "JUST SYSTEM & School"
+      "JUST SYSTEM & School",
+      "Wayback Machine(むかしのすがた)"
     ],
     "brought": [
-      7
+      7,
+      1
     ]
   },
   "inner_voice": [
@@ -15730,14 +15733,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "netatopi.jp",
-    "www.tokyo-zoo.net",
-    "entertainment.timesonline.co.uk",
-    "doi.org",
-    "apparis.thredup.com",
-    "dolmetsch.com"
+    "bizgate.nikkei.co.jp",
+    "Yahoo!ジオシティーズ - コミュニティ",
+    "viaf.org",
+    "trainers(むかしのすがた)",
+    "www.47news.jp",
+    "timeline.kotobaology.jp"
   ],
-  "how_many_places_left": 4999,
+  "how_many_places_left": 4998,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -15976,7 +15979,8 @@
     "www.chunichi-photo.co.jp": "中日新聞フォトサービス",
     "www.cdjournal.com": "インタビュー：Music has no borders 昨日の自分を越えてきた。",
     "www.hana300.com": "万年青 定点観測",
-    "www.52-net.com": "Wayback Machine"
+    "www.52-net.com": "Wayback Machine",
+    "www.abruzzo-airport.it": "Wayback Machine"
   },
   "went_home": {
     "date": "2026-12-24",
@@ -16123,7 +16127,32 @@
       "できない",
       "メール",
       "したら",
-      "連絡"
+      "連絡",
+      "来る",
+      "手柔",
+      "(^-^)",
+      "言葉覚",
+      "18",
+      "19",
+      "2024",
+      "01",
+      "2004",
+      "2005",
+      "2006",
+      "the",
+      "in",
+      "for",
+      "2026",
+      "is",
+      "to",
+      "by",
+      "14",
+      "be",
+      "of",
+      "5",
+      "page",
+      "501",
+      ")("
     ]
   },
   "wants_to_say": [
@@ -18594,10 +18623,10 @@
       "day": "2026-12-22"
     }
   ],
-  "understood_usually": 0.563732,
+  "understood_usually": 0.558731,
   "its_ways": {
     "pages_per_site": 8.0,
-    "pull_of_japanese": 2.21,
+    "pull_of_japanese": 2.2,
     "feeling_keen": 0.37,
     "wish_to_return": 1.9
   },
@@ -19293,7 +19322,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-24 08",
+  "woke_at": "2026-12-24 09",
   "blog_titles": {
     "seen": 70,
     "closed": 2,
@@ -19547,7 +19576,8 @@
     "www.cdjournal.com",
     "www.hana300.com",
     "www.52-net.com",
-    "www.justsystem.co.jp"
+    "www.justsystem.co.jp",
+    "www.abruzzo-airport.it"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -20625,6 +20655,8 @@
     "2026 → 2026年",
     "2026 → 2026年",
     "2026 → 2026年",
+    "2026 → 2026年",
+    "2005 → 2005年",
     "2026 → 2026年"
   ],
   "shiori": {},
@@ -20832,11 +20864,11 @@
       1264
     ],
     "2026-12-24": [
-      63,
-      58,
-      58,
-      68,
-      60
+      92,
+      87,
+      87,
+      97,
+      89
     ]
   },
   "kanojo_no_honegumi": {
