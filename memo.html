@@ -621,10 +621,53 @@
         watchForMore(open);
       }
     }
+    // 開く前にいた高さ。閉じたらそこへ戻す(2026-12-26、彼女に言われた)。
+    // 前は住所の # を書き換えて開け閉めしていたので、閉じるたびにブラウザが
+    // ページのいちばん上へ飛び、一覧の続きまでスクロールし直さなければならなかった
+    var keptAt = null;
+    function backWhereItWas() {
+      if (keptAt !== null && !document.querySelector('.memo-page:not([hidden])')) {
+        window.scrollTo(0, keptAt);
+        keptAt = null;
+      }
+    }
+    // 一覧の道を押したら、ページを動かさずに住所だけ変えて開く。端末の戻るボタンで閉じられるように、履歴には残す
+    function openMemoPage(id) {
+      keptAt = window.scrollY;
+      history.pushState({memo: id}, '', '#' + id);
+      closeCloser();
+      closeMitai();
+      showWhatTheAddressSays();
+    }
+    // 閉じる。開いた時の履歴があれば、それを一つ戻る(端末の戻るボタンと同じ)
+    function closeMemoPage() {
+      if (history.state && history.state.memo) {
+        history.back();
+        return;
+      }
+      if (keptAt === null) { keptAt = window.scrollY; }
+      history.replaceState(null, '', location.pathname + location.search);
+      showWhatTheAddressSays();
+      backWhereItWas();
+    }
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (!link) { return; }
+      var to = link.getAttribute('href').slice(1);
+      var page = to && document.getElementById(to);
+      if (page && page.classList.contains('memo-page')) {
+        event.preventDefault();
+        openMemoPage(to);
+      } else if (!to && link.closest('.memo-back')) {
+        event.preventDefault();
+        closeMemoPage();
+      }
+    });
     window.addEventListener('hashchange', function () {
       closeCloser();
       closeMitai();
       showWhatTheAddressSays();
+      backWhereItWas();
     });
     // 開いたメモの紙の外を押したら、一覧に戻る(2026-10-11、彼女が決めた)。
     // 後ろの一覧の道は押しても開かない。まず紙を閉じるだけにする。
@@ -636,7 +679,7 @@
       if (event.target.closest('.memo-page')) { return; }
       event.preventDefault();
       event.stopPropagation();
-      location.hash = '';
+      closeMemoPage();
     }, true);
     showWhatTheAddressSays();
   </script>
