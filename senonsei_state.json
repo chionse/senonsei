@@ -8589,6 +8589,7 @@
     "タイム"
   ],
   "frontier": [
+    "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AB%E3%83%A0%E3%83%8A%E3%82%A4%E6%8E%A1%E7%94%A8",
     "https://www.city.yokohama.lg.jp/city-info/yokohamashi/index.html",
     "https://pt.wikisource.org/wiki/",
     "https://www.iwaki-shinkumi.shinkumi.net/pdf/20250530.pdf",
@@ -13579,7 +13580,6 @@
     "https://www.pexels.com/photo/airplane-wing-and-engine-in-flight-from-ethiopia-29324765/",
     "https://eslint.org/blog/2023/10/deprecating-formatting-rules/",
     "https://itunes.apple.com/jp/app/%E4%BA%BA%E6%B0%97%E3%83%9E%E3%83%B3%E3%82%AC%E3%81%8C%E6%AF%8E%E6%97%A5%E8%AA%AD%E3%82%81%E3%82%8B-%E3%81%BE%E3%82%93%E3%81%8C%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AFfuz/id1448827734",
-    "http://web.archive.org/web/20131203050839/https://la.wikipedia.org/wiki/en:XMPP",
     "https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fkuzyo.hatenablog.com%2Frss",
     "http://amabe.oita.jp/uetufumi/index.html",
     "https://www.jma-net.go.jp/osaka/topics/R07/20251103_kogarashi.pdf",
@@ -13588,7 +13588,11 @@
     "https://www.isct.ac.jp/ja/news/j89tshcp2qzx",
     "https://prtimes.jp/main/html/rd/p/000000072.000013425.html",
     "http://web.archive.org/web/20261007150347/https://honto.jp/store/detail_1570019_14HB320.html",
-    "https://www.comingsoon.net/movies/news/55875-the-adventures-of-tintin-hits-theaters-on-dec-23-2011"
+    "https://www.comingsoon.net/movies/news/55875-the-adventures-of-tintin-hits-theaters-on-dec-23-2011",
+    "https://www.hrpro.co.jp/trend_news.php?news_no=3340",
+    "https://diamond.jp/articles/-/343864",
+    "https://www.hrpro.co.jp/series_detail.php?t_no=2968",
+    "https://jinjibu.jp/article/detl/moyamoya/3171/"
   ],
   "visited": [
     "https://note.com/",
@@ -16323,14 +16327,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "trainers(むかしのすがた)",
-    "techcrunchjapan.com",
-    "yans.anlp.jp",
-    "www.jst.go.jp",
-    "www.houjin-bangou.nta.go.jp",
-    "www.atlas.jp"
+    "www.it-administrator.de",
+    "www.asj.or.jp",
+    "fabli.shop",
+    "blog.ted.com",
+    "ねずみんちゅ。  - にほんブログ村",
+    "Yahoo!ジオシティーズ - コミュニティ"
   ],
-  "how_many_places_left": 5000,
+  "how_many_places_left": 5004,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -19414,9 +19418,8 @@
     "chance": 0.0575
   },
   "chars_before_words": 76,
-  "looked_on": "2026-12-28",
+  "looked_on": "2026-12-29",
   "looked_for": [
-    "2026-11-04 興味(Wikipedia)",
     "2026-11-05 分析",
     "2026-11-10 おまかせ表示: スナッピー (ラジオカー)",
     "2026-11-13 おまかせ表示: ユニコーン号の秘密",
@@ -19445,7 +19448,8 @@
     "2026-12-27 建設的コメント順位付けモデルAPI",
     "2026-12-27 医学とからだ: 解剖学",
     "2026-12-28 円形(Wikipedia)",
-    "2026-12-28 物理と化学: 相対性理論"
+    "2026-12-28 物理と化学: 相対性理論",
+    "2026-12-29 おまかせ表示: アルムナイ採用"
   ],
   "wants_to_return": {
     "en.wikibooks.org": "https://en.wikibooks.org/wiki/Wikibooks:General_disclaimer",
@@ -20259,7 +20263,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-29 21",
+  "woke_at": "2026-12-29 22",
   "blog_titles": {
     "seen": 57,
     "closed": 1,
@@ -20304,7 +20308,9 @@
     "at": "2026-12-28T23:13+09:00",
     "said": "シェア るす 当当たる 考考え"
   },
-  "looked_up": [],
+  "looked_up": [
+    "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AB%E3%83%A0%E3%83%8A%E3%82%A4%E6%8E%A1%E7%94%A8"
+  ],
   "basho": [
     "chionse.github.io",
     "www.wikimediaendowment.org",
