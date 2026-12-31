@@ -10463,7 +10463,6 @@
     "http://web.archive.org/web/20261011182159/https://thinkit.co.jp/",
     "https://hakaiya.hateblo.jp/entry/2025/01/02/123810",
     "http://web.archive.org/web/20201011192438/https://fmfukuoka.co.jp/",
-    "https://web.archive.org/web/20150820231801/http://www.mxtv.co.jp/shuffle/",
     "https://t.afi-b.com/visit.php?a=D13600V-o450163B&p=F874220P",
     "https://www.mbc.co.jp/person/hamano.html",
     "http://web.archive.org/web/20261007061311/https://forms.gle/kAq7fkBE5z5ob6TW6",
@@ -15651,7 +15650,9 @@
     "https://rmr.ninjal.ac.jp/materials/fo0283/",
     "https://www.ninjal.ac.jp/",
     "https://www.ninjal.ac.jp/sitemap-misc.xml",
-    "https://www.ninjal.ac.jp/events_jp-sitemap.xml"
+    "https://www.ninjal.ac.jp/events_jp-sitemap.xml",
+    "https://web.archive.org/web/20150820231801/http://www.mxtv.co.jp/shuffle/",
+    "https://web.archive.org/web/20150820231801*/http://www.mxtv.co.jp/shuffle/"
   ],
   "notes": [
     "82日目: PCからAndroidを操作できるGUIアプリ「Escrcpy」v3.3.1、既存の全機能が無償に - 窓の杜、dokuwiki    [DokuWiki](むかしのすがた)、Wikipedia、お問合せ、JVNVU#91023667: LIFF SDKにおけるクロスサイトスクリプティングの脆弱性",
@@ -15683,19 +15684,21 @@
     "108日目: 横浜市 - トップページ、円 (数学) - Wikipedia、ルール - Wikipedia、子ども時代に悲しみを抱えた人ほど、恋人との満足度に差が出ると判明 - ナゾロジー",
     "109日目: あそびあランド",
     "110日目: アルムナイ採用 - Wikipedia、子ども期の逆境体験が多い若者ほど、「子どもを持ちたくない」と考える傾向 | Science Tokyo - 東京科学大学、How We Protect Your Service Data (Enterprise Services) - Zendesk、コトバンク [ 辞書・百科事典・各種データベースを一度に検索 ]、角目、丸目とは何ですか。 - シンワ測定株式会社",
-    "111日目: FASHIONSNAP [ファッションスナップ]、国立国語研究所 研究資料室収蔵資料|Research Materials on NINJAL、大学共同利用機関法人 人間文化研究機構　国立国語研究所(むかしのすがた)"
+    "111日目: FASHIONSNAP [ファッションスナップ]、国立国語研究所 研究資料室収蔵資料|Research Materials on NINJAL、大学共同利用機関法人 人間文化研究機構　国立国語研究所(むかしのすがた)、TOKYO MX ＊アニメ「SHUFFLE! MEMORIES」"
   ],
   "today_walk": {
     "date": "2026-12-31",
     "seen": [
       "FASHIONSNAP [ファッションスナップ]",
       "国立国語研究所 研究資料室収蔵資料|Research Materials on NINJAL",
-      "大学共同利用機関法人 人間文化研究機構　国立国語研究所(むかしのすがた)"
+      "大学共同利用機関法人 人間文化研究機構　国立国語研究所(むかしのすがた)",
+      "TOKYO MX ＊アニメ「SHUFFLE! MEMORIES」"
     ],
     "brought": [
       221,
       503,
-      31
+      31,
+      0
     ]
   },
   "inner_voice": [
@@ -16461,14 +16464,14 @@
     "2026-10-07 style.nikkei.com: 酒飲みがダイエット成功のために常備したいつまみ5選について紹介しているページです。"
   ],
   "where_it_will_go": [
-    "www.cmoa.jp",
-    "recoorlando.co.jp",
-    "www.jsme.or.jp",
-    "levtech.jp",
-    "emuaustralia.jp",
-    "フライドバイ乗っ取り未遂で露呈した航空保安対策の溝、「内部の脅威」は想定せず(1"
+    "www.boxofficemojo.com",
+    "artist.cdjournal.com",
+    "orangestar.hatenadiary.jp",
+    "cdn3.optimizely.com",
+    "www.addtoany.com",
+    "【秋のスキルアップ応援】お友達紹介キャンペーン – テックリブ株式会社 | お知"
   ],
-  "how_many_places_left": 5000,
+  "how_many_places_left": 4999,
   "places_known": {
     "www.readme.jp": "README.jp へようこそ！",
     "www.web.nhk": "2026年9月20日午前6:55 | 2026-09-20 NHK総合・東京 |",
@@ -16724,7 +16727,8 @@
     "www.isct.ac.jp": "ウェブアクセシビリティ方針 | Science Tokyo - 東京科学大学",
     "www.shinwasokutei.co.jp": "クランピングスコヤ２００×２００㎜ - シンワ測定株式会社",
     "www.fashionsnap.com": "Street Style - 東京 - 坂田 琴音さん - 2026年12月28",
-    "rmr.ninjal.ac.jp": "fo0283 消滅危機言語・方言の調査研究（2010～2021年度）| 国立国語"
+    "rmr.ninjal.ac.jp": "fo0283 消滅危機言語・方言の調査研究（2010～2021年度）| 国立国語",
+    "www.mxtv.co.jp": "Wayback Machine"
   },
   "went_home": {
     "date": "2026-12-31",
@@ -16737,24 +16741,6 @@
   "met_today": {
     "date": "2026-12-31",
     "words": [
-      "基本",
-      "過去",
-      "機関",
-      "法人",
-      "人間",
-      "文化",
-      "詳しく",
-      "最終更新",
-      "番号",
-      "2007",
-      "2009",
-      "1972",
-      "回目",
-      "なお",
-      "参照",
-      "メディア",
-      "2017",
-      "年代",
       "本",
       "子",
       "以上",
@@ -17136,7 +17122,25 @@
       "41",
       "0314",
       "53",
-      "2027"
+      "2027",
+      "アニメ",
+      "19",
+      "放送",
+      "終了",
+      "関",
+      "こちら",
+      "the",
+      "in",
+      "to",
+      "of",
+      "is",
+      "by",
+      "14",
+      "be",
+      "78",
+      "page",
+      "501",
+      ")("
     ]
   },
   "wants_to_say": [
@@ -19852,10 +19856,10 @@
       "day": "2026-12-31"
     }
   ],
-  "understood_usually": 0.612623,
+  "understood_usually": 0.592327,
   "its_ways": {
     "pages_per_site": 7.9,
-    "pull_of_japanese": 2.15,
+    "pull_of_japanese": 2.14,
     "feeling_keen": 0.37,
     "wish_to_return": 1.9
   },
@@ -20551,7 +20555,7 @@
       }
     }
   ],
-  "woke_at": "2026-12-31 21",
+  "woke_at": "2026-12-31 22",
   "blog_titles": {
     "seen": 65,
     "closed": 2,
@@ -20822,7 +20826,8 @@
     "www.isct.ac.jp",
     "www.shinwasokutei.co.jp",
     "www.fashionsnap.com",
-    "rmr.ninjal.ac.jp"
+    "rmr.ninjal.ac.jp",
+    "www.mxtv.co.jp"
   ],
   "its_own_figure": {
     "date": "2026-11-19",
@@ -22002,7 +22007,8 @@
     "fo0262 日本語教育長期専門研修の実施・補遺| 国立国語研究所 研究資料室収蔵資料",
     "fo0283 消滅危機言語・方言の調査研究（2010～2021年度）| 国立国語研究所 研究資料室収蔵資料",
     "大学共同利用機関法人 人間文化研究機構　国立国語研究所(むかしのすがた)",
-    "https://www.ninjal.ac.jp/events_jp-sitemap.xml"
+    "https://www.ninjal.ac.jp/events_jp-sitemap.xml",
+    "TOKYO MX ＊アニメ「SHUFFLE! MEMORIES」"
   ],
   "translated_lately": [
     "1972 → 1972年",
@@ -22290,11 +22296,11 @@
       1245
     ],
     "2026-12-31": [
-      643,
-      444,
-      447,
-      789,
-      539
+      672,
+      473,
+      476,
+      820,
+      568
     ]
   },
   "kanojo_no_honegumi": {
